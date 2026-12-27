@@ -1443,7 +1443,13 @@
     });
 
     // Dashboard actions
-    document.getElementById('join-zoom-hero-btn').addEventListener('click', () => openZoomModal());
+    document.getElementById('join-zoom-hero-btn').addEventListener('click', () => {
+      if (state.liveClass) {
+        openZoomModal(state.liveClass.title, state.liveClass.url, state.liveClass.passcode);
+      } else {
+        openZoomModal();
+      }
+    });
     document.getElementById('dash-download-tute-btn').addEventListener('click', () => triggerTuteDownload('tute-05'));
     document.getElementById('dash-recent-video').addEventListener('click', () => openLessonPlayer('les-05'));
     document.getElementById('dash-next-class').addEventListener('click', () => navigateTo('schedule'));
@@ -1585,8 +1591,52 @@
     }, 1000);
   }
 
-  /* ---------- Bootstrap ---------- */
-  function init() {
+  /* ---------- Live Admin -> Student Sync Bridge ---------- */
+  function applyAdminConfigToStudentUi() {
+    // 1. Live class hero banner
+    if (state.liveClass) {
+      const heroTitle = document.querySelector('.live-title');
+      const heroMeta = document.querySelector('.live-meta');
+      if (heroTitle) heroTitle.textContent = state.liveClass.title;
+      if (heroMeta) {
+        const cleanId = state.liveClass.url.replace(/^https?:\/\/[^/]+\/j\//i, '').replace(/(\d{3})(\d{4})(\d+)/, '$1 $2 $3');
+        heroMeta.textContent = `Namal Sir • Zoom Interactive Session • Meeting ID: ${cleanId} • Passcode: ${state.liveClass.passcode}`;
+      }
+    }
+
+    // 2. Bank Details
+    if (state.bankDetails) {
+      const bankLines = document.querySelector('.bank-lines');
+      if (bankLines) {
+        bankLines.innerHTML = `
+          <div><strong>Bank:</strong> ${state.bankDetails.bank}</div>
+          <div><strong>Account No:</strong> ${state.bankDetails.accountNo}</div>
+          <div><strong>Account Name:</strong> ${state.bankDetails.accountName}</div>
+          <div><strong>Monthly Fee:</strong> ${state.bankDetails.fee} (Ref: ${state.student.id})</div>
+        `;
+      }
+    }
+
+    // 3. Extra announcements in notification bell
+    if (Array.isArray(state.announcements) && state.announcements.length) {
+      const popover = document.getElementById('notif-popover');
+      if (popover) {
+        popover.querySelectorAll('.notif-item.admin-broadcast').forEach((el) => el.remove());
+        const head = popover.firstElementChild;
+        state.announcements.slice(0, 4).forEach((n) => {
+          const item = document.createElement('div');
+          item.className = 'notif-item admin-broadcast';
+          item.style.borderLeft = '3px solid var(--blue-600)';
+          item.innerHTML = `<strong>📢 ${n.title}</strong>${n.body}<span>${n.time}</span>`;
+          head.insertAdjacentElement('afterend', item);
+        });
+        const dot = document.getElementById('notif-dot');
+        if (dot) dot.style.display = 'block';
+      }
+    }
+  }
+
+  function refreshAllStudentViews() {
     syncStudentIdentity();
     syncDashboardStats();
     renderSchedule();
@@ -1594,7 +1644,42 @@
     renderTutesPage();
     renderPaymentsAndChart();
     renderQuizAndMarks();
+    applyAdminConfigToStudentUi();
+  }
+
+  /* ---------- Bootstrap ---------- */
+  function init() {
+    // Hydrate admin-edited arrays if saved in state
+    if (Array.isArray(state.customTimetable) && state.customTimetable.length) {
+      TIMETABLE.length = 0;
+      state.customTimetable.forEach((item) => TIMETABLE.push(item));
+    }
+    if (Array.isArray(state.customLessons) && state.customLessons.length) {
+      LESSONS.length = 0;
+      state.customLessons.forEach((item) => LESSONS.push(item));
+    }
+    if (Array.isArray(state.customTutes) && state.customTutes.length) {
+      TUTES.length = 0;
+      state.customTutes.forEach((item) => TUTES.push(item));
+    }
+
+    refreshAllStudentViews();
     initEventListeners();
+
+    window.NamalLMS = {
+      getState: () => state,
+      saveState,
+      TIMETABLE,
+      LESSONS,
+      TUTES,
+      ATTENDANCE_LOG,
+      refreshAll: refreshAllStudentViews,
+      showToast,
+      openModal,
+      closeModal,
+      showLandingView,
+      enterLms,
+    };
 
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash && PAGE_TITLES[initialHash]) {
@@ -1604,3 +1689,4 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
   <!-- ======================================================================
@@ -39,6 +40,7 @@
         <div class="landing-nav-actions">
           <button type="button" class="btn btn-outline btn-sm" id="landing-login-btn">Student Login</button>
           <button type="button" class="btn btn-amber btn-sm" id="landing-register-btn">Register Now</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="open-admin-nav-btn" title="Instructor Admin Panel">🔒 Sir Admin</button>
         </div>
       </div>
     </header>
@@ -187,6 +189,7 @@
             WhatsApp Support: +94 70 381 9697
           </a>
           <button type="button" class="btn btn-amber btn-sm" data-enter-lms="dashboard">Student LMS Login</button>
+          <button type="button" class="btn btn-outline btn-sm" id="open-admin-footer-btn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">🔒 Sir Admin Panel</button>
         </div>
       </div>
     </footer>
@@ -780,6 +783,558 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       VIEW C: SIR-ONLY ADMIN LOGIN GATE (#admin)
+       ====================================================================== -->
+  <div class="admin-gate view-hidden" id="admin-gate-view">
+    <div class="admin-login-card">
+      <div class="admin-login-head">
+        <img src="assets/namal-sir-portrait.jpg" alt="Namal Sir" class="admin-sir-avatar" />
+        <div class="admin-login-badge">🔒 Instructor Only</div>
+        <h1>NAMAL SIR — ADMIN PANEL</h1>
+        <p>Authorized Access Only • Grade 6-11 LMS Management</p>
+      </div>
+      <div class="admin-login-body">
+        <div class="admin-error-box" id="admin-login-error">Invalid username or Admin PIN. Please try again.</div>
+        <form id="admin-login-form" style="display:grid;gap:14px;">
+          <div class="form-field">
+            <label for="admin-user-input">Instructor Username</label>
+            <input type="text" id="admin-user-input" class="text-input" placeholder="namalsir" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label for="admin-pass-input">Admin PIN / Password</label>
+            <input type="password" id="admin-pass-input" class="text-input" placeholder="Enter Sir's Admin PIN" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;height:44px;font-size:0.92rem;">Unlock Admin Control Panel →</button>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:0.78rem;">
+            <button type="button" id="admin-gate-back-btn" style="font-weight:700;color:var(--text-secondary);">← Back to Website</button>
+            <span style="color:var(--text-muted);">Protected Portal</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW D: NAMAL SIR ADMIN CONTROL PANEL (Authenticated Only)
+       ====================================================================== -->
+  <div class="admin-shell view-hidden" id="admin-panel-view">
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <aside class="admin-sidebar" aria-label="Instructor Admin Navigation">
+      <div class="admin-brand-bar">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" style="color:#ffffff;flex-shrink:0;" aria-hidden="true">
+          <circle cx="20" cy="8.5" r="3" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M18.2 11.2L10.5 34M21.8 11.2L29.5 34" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M9 24.5C15.5 27.8 24.5 27.8 31 24.5" stroke="#f5a623" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="admin-brand-title">NAMAL SIR</div>
+          <div class="admin-brand-sub">Admin Control Panel</div>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" data-admin-page="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="students">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Students &amp; QR</span>
+          <span class="admin-pill-count" id="admin-nav-students-count">6</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="payments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Fee Slips &amp; Revenue</span>
+          <span class="admin-pill-count" id="admin-nav-pending-count">2</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Live Zoom &amp; Timetable</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="lessons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="23 7 17 12 23 17 23 7"/></svg>
+          <span>Video Lessons</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="tutes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Tutes &amp; Papers</span>
+        </button>
+
+        <button class="admin-nav-btn" data-admin-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Marks, Notices &amp; PIN</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-sir-chip">
+          <img src="assets/namal-sir-portrait.jpg" alt="Namal Sir" />
+          <div style="min-width:0;">
+            <div style="font-size:0.84rem;font-weight:800;color:#fff;">Namal Sir</div>
+            <div style="font-size:0.7rem;color:#93c5fd;">Super Admin • Instructor</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" id="admin-preview-student-btn" style="width:100%;">Preview Student LMS →</button>
+        <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">🔒 Lock &amp; Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="icon-btn" id="admin-mobile-toggle" aria-label="Toggle Admin Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-breadcrumb" id="admin-topbar-title">Admin Overview</span>
+          <span class="admin-mode-pill">● SIR ONLY MODE</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp Desk</a>
+          <button type="button" class="btn btn-outline btn-sm" id="admin-home-btn">Main Website</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- 1. ADMIN OVERVIEW -->
+        <section class="admin-section active" id="admin-sec-overview">
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-heading" style="margin-bottom:2px;">Welcome, Namal Sir</h1>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Manage live Zoom links, verify student payment slips, upload lessons &amp; tutes, and track QR attendance.</p>
+            </div>
+            <div class="action-btn-group">
+              <button class="btn btn-primary btn-sm" data-admin-jump="lessons">+ Add Video Lesson</button>
+              <button class="btn btn-secondary btn-sm" data-admin-jump="tutes">+ Upload Tute PDF</button>
+            </div>
+          </div>
+
+          <div class="admin-kpi-grid">
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-label">Registered Students</span>
+              <span class="admin-kpi-val" id="kpi-total-students">6</span>
+              <span class="admin-kpi-sub">Grade 6 – 11 Active Batch</span>
+            </div>
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-label">Verified Fee Revenue</span>
+              <span class="admin-kpi-val" id="kpi-verified-rev">Rs. 17,500</span>
+              <span class="admin-kpi-sub">Updates live upon slip approval</span>
+            </div>
+            <div class="admin-kpi-card" style="cursor:pointer;" data-admin-jump="payments">
+              <span class="admin-kpi-label">Pending Payment Slips</span>
+              <span class="admin-kpi-val" style="color:var(--amber-600);" id="kpi-pending-slips">2</span>
+              <span class="admin-kpi-sub" style="color:var(--amber-600);">Click to verify slips →</span>
+            </div>
+            <div class="admin-kpi-card">
+              <span class="admin-kpi-label">Published Lessons &amp; Tutes</span>
+              <span class="admin-kpi-val" id="kpi-content-count">14</span>
+              <span class="admin-kpi-sub">Synced to Student LMS</span>
+            </div>
+          </div>
+
+          <div class="admin-split-2">
+            <div class="card">
+              <h2 class="card-title">Quick Update — Today's Live Zoom Class Banner</h2>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">Changes saved here immediately update the blue Live Class banner on every student's Dashboard.</p>
+              <form id="admin-live-quick-form" style="display:grid;gap:12px;">
+                <div class="form-field">
+                  <label for="adm-live-title">Live Class Title (English / Sinhala)</label>
+                  <input type="text" id="adm-live-title" class="text-input" required />
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="adm-live-url">Zoom Meeting Link</label>
+                    <input type="url" id="adm-live-url" class="text-input" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="adm-live-pass">Meeting Passcode</label>
+                    <input type="text" id="adm-live-pass" class="text-input" required />
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Save &amp; Push to Student Dashboard</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Recent Pending Slips &amp; Actions</h2>
+              <div id="admin-overview-pending-list" style="display:grid;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDENTS & QR ATTENDANCE -->
+        <section class="admin-section" id="admin-sec-students">
+          <div class="page-header-row">
+            <h1 class="page-heading">Students Directory &amp; QR Attendance</h1>
+            <button class="btn btn-primary btn-sm" id="admin-add-student-btn">+ Register New Student</button>
+          </div>
+
+          <div class="qr-scanner-bar">
+            <strong style="font-size:0.86rem;color:var(--navy-900);">📷 Quick QR Attendance Check-in:</strong>
+            <input type="text" id="admin-qr-checkin-input" class="text-input" placeholder="Scan or enter Student ID (e.g. NS-2024-8902)" style="flex:1;min-width:220px;" />
+            <select id="admin-qr-session-select" class="select-input">
+              <option value="Gampaha Center (QR)">Gampaha Center (Physical)</option>
+              <option value="Colombo Center (QR)">Colombo Center (Physical)</option>
+              <option value="Kurunegala Center (QR)">Kurunegala Center (Physical)</option>
+              <option value="Zoom Online">Zoom Online Live</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="admin-qr-checkin-btn">Mark Present ✓</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+              <input type="search" id="admin-student-search" class="text-input" placeholder="Search by name, Student ID, or center..." style="flex:1;min-width:220px;" />
+              <select id="admin-student-grade-filter" class="select-input">
+                <option value="all">All Grades</option>
+                <option value="Grade 11 - O/L">Grade 11 - O/L</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 6-8">Grade 6-8</option>
+              </select>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name &amp; Center</th>
+                    <th>Grade</th>
+                    <th>Attendance</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PAYMENT SLIPS & FEE VERIFICATION -->
+        <section class="admin-section" id="admin-sec-payments">
+          <div class="page-header-row">
+            <h1 class="page-heading">Payment Slips Verification &amp; Bank Settings</h1>
+            <div class="filter-tabs" id="admin-pay-filter-tabs">
+              <button class="tab-btn active" data-pay-filter="all">All Slips</button>
+              <button class="tab-btn" data-pay-filter="Pending Verification">Pending</button>
+              <button class="tab-btn" data-pay-filter="Verified">Verified</button>
+            </div>
+          </div>
+
+          <div class="admin-split-2">
+            <div class="card">
+              <h2 class="card-title">Student Monthly Fee Submissions</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Month &amp; Method</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-payments-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Class Fee &amp; Bank Account Details</h2>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">Shown to all students on the Payments &amp; Fees page.</p>
+              <form id="admin-bank-form" style="display:grid;gap:12px;">
+                <div class="form-field">
+                  <label for="adm-bank-name">Bank &amp; Branch</label>
+                  <input type="text" id="adm-bank-name" class="text-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="adm-bank-acc">Account Number</label>
+                  <input type="text" id="adm-bank-acc" class="text-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="adm-bank-holder">Account Name</label>
+                  <input type="text" id="adm-bank-holder" class="text-input" required />
+                </div>
+                <div class="form-field">
+                  <label for="adm-bank-fee">Monthly Fee (Rs.)</label>
+                  <input type="text" id="adm-bank-fee" class="text-input" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Update Bank Details</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. LIVE ZOOM & WEEKLY TIMETABLE MANAGER -->
+        <section class="admin-section" id="admin-sec-schedule">
+          <h1 class="page-heading">Weekly Class Timetable Manager</h1>
+
+          <div class="admin-split-2">
+            <div class="card">
+              <h2 class="card-title">Active Class Slots (Synced to Student Schedule)</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Day &amp; Time</th>
+                      <th>Class Title</th>
+                      <th>Mode / Center</th>
+                      <th>Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-schedule-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">+ Add New Timetable Slot</h2>
+              <form id="admin-add-slot-form" style="display:grid;gap:12px;">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="slot-day">Day</label>
+                    <select id="slot-day" class="select-input">
+                      <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                      <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="slot-time">Time</label>
+                    <input type="text" id="slot-time" class="text-input" placeholder="e.g. 5:00 PM - 7:00 PM" required />
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="slot-title">Class Name</label>
+                  <input type="text" id="slot-title" class="text-input" placeholder="e.g. Grade 11 Past Paper Seminar" required />
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="slot-grade-group">Grade Tab</label>
+                    <select id="slot-grade-group" class="select-input">
+                      <option value="11">Grade 11 (O/L)</option>
+                      <option value="9-10">Grade 9-10</option>
+                      <option value="6-8">Grade 6-8</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="slot-mode">Class Mode</label>
+                    <select id="slot-mode" class="select-input">
+                      <option value="online">Online (Zoom)</option>
+                      <option value="physical">Physical Center</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="slot-loc">Location / Center Label</label>
+                  <input type="text" id="slot-loc" class="text-input" placeholder="e.g. Zoom Online or Gampaha Center - Physical" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Add to Timetable</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RECORDED VIDEO LESSONS MANAGER -->
+        <section class="admin-section" id="admin-sec-lessons">
+          <h1 class="page-heading">Recorded Video Lessons Manager</h1>
+
+          <div class="admin-split-2">
+            <div class="card">
+              <h2 class="card-title">Published Video Lessons</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Lesson</th>
+                      <th>Grade &amp; Topic</th>
+                      <th>Duration</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-lessons-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">+ Publish New Recorded Lesson</h2>
+              <form id="admin-add-lesson-form" style="display:grid;gap:12px;">
+                <div class="form-field">
+                  <label for="les-title">Lesson Title (Sinhala / English)</label>
+                  <input type="text" id="les-title" class="text-input" placeholder="e.g. Lesson 08: ලඝුගණක (Logarithms)" required />
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="les-grade">Grade</label>
+                    <select id="les-grade" class="select-input">
+                      <option>Grade 11</option><option>Grade 10</option><option>Grade 9</option>
+                      <option>Grade 8</option><option>Grade 7</option><option>Grade 6</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="les-topic">Topic</label>
+                    <select id="les-topic" class="select-input">
+                      <option value="Algebra">Algebra</option>
+                      <option value="Trigonometry">Trigonometry</option>
+                      <option value="Geometry">Geometry</option>
+                      <option value="Statistics">Statistics</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="les-duration">Duration</label>
+                    <input type="text" id="les-duration" class="text-input" placeholder="e.g. 1h 30m" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="les-thumb">Thumbnail Preset</label>
+                    <select id="les-thumb" class="select-input">
+                      <option value="assets/lesson-quadratic.jpg">Namal Sir — Algebra Board</option>
+                      <option value="assets/lesson-trigonometry.jpg">Namal Sir — Trigonometry Board</option>
+                      <option value="assets/lesson-geometry.jpg">Namal Sir — Circle Geometry Board</option>
+                      <option value="assets/lesson-statistics.jpg">Namal Sir — Statistics Board</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="les-chapters">Chapters (comma separated)</label>
+                  <input type="text" id="les-chapters" class="text-input" placeholder="00:00 Theory, 35:00 Past Papers, 1:05:00 Q&A" />
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Video to Student LMS</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TUTES & PAST PAPERS MANAGER -->
+        <section class="admin-section" id="admin-sec-tutes">
+          <h1 class="page-heading">Tutes &amp; Past Papers Manager</h1>
+
+          <div class="admin-split-2">
+            <div class="card">
+              <h2 class="card-title">Published Study Materials</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Document Name</th>
+                      <th>Category</th>
+                      <th>Grade</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-tutes-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">+ Upload New PDF Tute / Paper</h2>
+              <form id="admin-add-tute-form" style="display:grid;gap:12px;">
+                <div class="form-field">
+                  <label for="tute-name">File / Tute Name</label>
+                  <input type="text" id="tute-name" class="text-input" placeholder="e.g. Grade 11 - Logarithms Tute 08.pdf" required />
+                </div>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="tute-cat">Category</label>
+                    <select id="tute-cat" class="select-input">
+                      <option value="tute">Theory Tute</option>
+                      <option value="paper">Evaluation Paper</option>
+                      <option value="past">Past Paper &amp; Marking Scheme</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="tute-grade">Grade</label>
+                    <select id="tute-grade" class="select-input">
+                      <option>Grade 11</option><option>Grade 10</option><option>Grade 9</option>
+                      <option>Grade 8</option><option>Grade 7</option><option>Grade 6</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="tute-summary">Description / Notes</label>
+                  <input type="text" id="tute-summary" class="text-input" placeholder="Short summary of exercises included..." required />
+                </div>
+                <button type="submit" class="btn btn-primary">Publish Material to LMS</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. MARKS, ANNOUNCEMENTS & ADMIN PIN SECURITY -->
+        <section class="admin-section" id="admin-sec-settings">
+          <h1 class="page-heading">Exam Marks, Notices &amp; Admin Security</h1>
+
+          <div class="admin-split-2">
+            <div style="display:grid;gap:20px;">
+              <div class="card">
+                <h2 class="card-title">Post Portal Announcement (Shows in Student Bell)</h2>
+                <form id="admin-notice-form" style="display:grid;gap:12px;">
+                  <div class="form-field">
+                    <label for="notice-title">Announcement Title</label>
+                    <input type="text" id="notice-title" class="text-input" placeholder="e.g. Saturday Seminar Time Changed to 8:30 AM" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="notice-body">Message Details</label>
+                    <input type="text" id="notice-body" class="text-input" placeholder="Details visible to all Grade 6-11 students..." required />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Broadcast Announcement</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Add Monthly Exam Mark (Updates Progress Chart)</h2>
+                <form id="admin-mark-form" style="display:grid;gap:12px;">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="mark-month">Short Label</label>
+                      <input type="text" id="mark-month" class="text-input" placeholder="e.g. Apr" required />
+                    </div>
+                    <div class="form-field">
+                      <label for="mark-score">Score (%)</label>
+                      <input type="number" id="mark-score" class="text-input" min="0" max="100" value="94" required />
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="mark-title">Exam / Evaluation Title</label>
+                    <input type="text" id="mark-title" class="text-input" placeholder="e.g. April O/L Mock Paper 03" required />
+                  </div>
+                  <button type="submit" class="btn btn-secondary">Publish Exam Score</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">🔒 Change Sir's Admin Password / PIN</h2>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">Keep your Admin PIN private so only Namal Sir can unlock this dashboard.</p>
+              <form id="admin-pin-form" style="display:grid;gap:12px;">
+                <div class="form-field">
+                  <label for="pin-username">Instructor Username</label>
+                  <input type="text" id="pin-username" class="text-input" value="namalsir" required />
+                </div>
+                <div class="form-field">
+                  <label for="pin-new">New Admin PIN / Password</label>
+                  <input type="password" id="pin-new" class="text-input" placeholder="Enter new PIN (min 4 chars)" minlength="4" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Save New Admin Credentials</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
   <!-- Universal Modal -->
   <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-box" id="modal-box">
@@ -797,5 +1352,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <script src="app.js"></script>
+  <script src="admin.js"></script>
 </body>
 </html>
