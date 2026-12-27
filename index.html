@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namal Sir | Maths Classes — Student LMS Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='8.5' r='3' stroke='%23142c52' stroke-width='3'/%3E%3Cpath d='M18.2 11.2L10.5 34M21.8 11.2L29.5 34' stroke='%23142c52' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 24.5C15.5 27.8 24.5 27.8 31 24.5' stroke='%232568c7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="All-in-One Learning Management System for Grade 6 - 11 Mathematics Students (Online Zoom & Physical Classes) by Namal Sir." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="8.5" r="3" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M18.2 11.2L10.5 34M21.8 11.2L29.5 34" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M9 24.5C15.5 27.8 24.5 27.8 31 24.5" stroke="#2568c7" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M20 4V5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">NAMAL SIR</span>
+          <span class="brand-subtitle">MATHS CLASSES</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-page="schedule" id="nav-schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>My Schedule</span>
+        </button>
+
+        <button class="nav-item" data-page="lessons" id="nav-lessons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="23 7 17 12 23 17 23 7"/></svg>
+          <span>Recorded Video Lessons</span>
+        </button>
+
+        <button class="nav-item" data-page="tutes" id="nav-tutes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Tutes &amp; Papers</span>
+        </button>
+
+        <button class="nav-item" data-page="payments" id="nav-payments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Payments &amp; Fees</span>
+        </button>
+
+        <button class="nav-item" data-page="quiz" id="nav-quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Quiz &amp; Marks</span>
+          <span class="nav-badge" id="nav-quiz-badge">New</span>
+        </button>
+
+        <button class="nav-item" data-page="profile" id="nav-profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="grade-chip">
+          <span class="grade-chip-dot"></span>
+          <div class="grade-chip-info">
+            <span class="grade-chip-title" id="sidebar-student-grade">Grade 11 (O/L)</span>
+            <span class="grade-chip-sub">Online &amp; Physical • Active</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-breadcrumb" id="topbar-title">Student Dashboard</span>
+        </div>
+
+        <div class="topbar-right">
+          <button class="icon-btn" id="help-btn" aria-label="Help & Support" title="Help & Support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+
+          <button class="icon-btn" id="notif-btn" aria-label="Notifications" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+
+          <button class="avatar-btn" id="profile-quick-btn" title="Student Profile">
+            <img src="assets/student-avatar.jpg" alt="Sandun Perera" class="avatar-img" />
+            <span class="avatar-name" id="topbar-student-name">Sandun Perera</span>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div class="notif-popover" id="notif-popover" role="region" aria-label="Notifications">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <strong style="font-size:0.88rem;color:var(--navy-900);">Notifications</strong>
+              <button id="mark-read-btn" style="font-size:0.74rem;font-weight:700;color:var(--blue-600);">Mark all read</button>
+            </div>
+            <div class="notif-item">
+              <strong>Live Zoom Class starts in 15 mins</strong>
+              Grade 11 — Quadratic Equations (වර්ගජ සමීකරණ)
+              <span>Just now</span>
+            </div>
+            <div class="notif-item">
+              <strong>February Fee Receipt Verified ✓</strong>
+              Your Rs. 3,500 monthly fee has been approved.
+              <span>Yesterday, 6:15 PM</span>
+            </div>
+            <div class="notif-item">
+              <strong>New Tute Uploaded</strong>
+              Grade 11 - Tute 04 (Trigonometry).pdf is ready.
+              <span>2 days ago</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section class="page-section active" id="page-dashboard">
+          <h1 class="page-heading" id="welcome-heading">Welcome back, Sandun Perera (Grade 11 - O/L)</h1>
+
+          <!-- Today's Live Class Hero Banner -->
+          <div class="live-hero">
+            <div class="live-hero-left">
+              <div class="live-label">
+                <span class="live-dot"></span>
+                TODAY'S LIVE CLASS:
+              </div>
+              <h2 class="live-title">Grade 11 - Quadratic Equations (වර්ගජ සමීකරණ)</h2>
+              <p class="live-meta">Namal Sir • Zoom Interactive Session • Meeting ID: 842 9035 3445</p>
+            </div>
+
+            <div class="live-hero-right">
+              <svg class="signal-waves" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M18 16C21.5 19.5 21.5 28.5 18 32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M25 12C30.5 17.5 30.5 30.5 25 36" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+                <path d="M32 8C39.5 15.5 39.5 32.5 32 40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+              <div class="zoom-cta-wrap">
+                <button class="btn-zoom" id="join-zoom-hero-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                  JOIN ZOOM CLASS
+                </button>
+                <span class="live-countdown" id="live-countdown">Starts in 15 mins</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Today's Materials, Recent Video Recording, Next Class -->
+          <div class="dashboard-mid-grid">
+            <article class="card">
+              <h3 class="card-title">Today's Materials</h3>
+              <div class="material-row">
+                <div class="pdf-icon-box" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc3545" stroke-width="2" style="margin-bottom:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span class="pdf-tag">PDF</span>
+                </div>
+                <div class="material-info">
+                  <p>PDF Tute - Download PDF</p>
+                  <button class="btn btn-primary btn-sm" id="dash-download-tute-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive" id="dash-recent-video">
+              <h3 class="card-title">Recent Video Recording</h3>
+              <div class="recent-video-row">
+                <div class="mini-thumb">
+                  <img src="assets/lesson-quadratic.jpg" alt="Quadratic Equations Recording" />
+                  <span class="play-circle-sm">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                </div>
+                <div>
+                  <div class="recent-video-title">වර්ගජ සමීකරණ (Quadratic Equations)</div>
+                  <div class="recent-video-sub">Lesson 05 • 1h 28m • Watch now</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card card-interactive next-class-card" id="dash-next-class">
+              <div>
+                <h3 class="card-title" style="margin-bottom:6px;">Next Class:</h3>
+                <div class="next-class-time">Tuesday 4:00 PM</div>
+                <div class="next-class-sub">Grade 11 Revision • Gampaha Center</div>
+              </div>
+              <div class="next-class-cal" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><rect x="8" y="14" width="3" height="3" fill="currentColor"/></svg>
+              </div>
+            </article>
+          </div>
+
+          <!-- Bottom Row: Attendance, Quiz Score, Pending Tasks -->
+          <div class="dashboard-stats-grid">
+            <article class="card card-interactive stat-card" id="stat-attendance-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><path d="M9 15l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">My Attendance</div>
+                <div class="stat-value green" id="stat-attendance-val">96%</div>
+              </div>
+            </article>
+
+            <article class="card card-interactive stat-card" id="stat-quiz-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Average Quiz Score</div>
+                <div class="stat-value blue" id="stat-quiz-val">88%</div>
+              </div>
+            </article>
+
+            <article class="card card-interactive stat-card" id="stat-tasks-card">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+              </div>
+              <div>
+                <div class="stat-label">Pending Tasks</div>
+                <div class="stat-value amber" id="stat-tasks-val">2</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 2. MY SCHEDULE ==================== -->
+        <section class="page-section" id="page-schedule">
+          <div class="page-header-row">
+            <h1 class="page-heading">Class Timetable &amp; Schedule</h1>
+            <div class="schedule-legend">
+              <span class="legend-item"><span class="legend-dot online"></span> Online (Zoom)</span>
+              <span class="legend-item"><span class="legend-dot physical"></span> Physical Center</span>
+            </div>
+          </div>
+
+          <div class="schedule-controls">
+            <div class="filter-tabs" id="schedule-grade-tabs" role="tablist">
+              <button class="tab-btn" data-grade="all">All Grades</button>
+              <button class="tab-btn" data-grade="6-8">Grade 6-8</button>
+              <button class="tab-btn" data-grade="9-10">Grade 9-10</button>
+              <button class="tab-btn active" data-grade="11">Grade 11 (O/L)</button>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">Click any class block to inspect center address &amp; Zoom link</span>
+          </div>
+
+          <div class="timetable-wrapper">
+            <div class="timetable-grid" id="timetable-grid"></div>
+          </div>
+
+          <div class="center-details-card" id="center-details-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h2 style="font-size:1rem;font-weight:800;color:var(--navy-900);">Center Details &amp; Zoom Access</h2>
+                <p style="font-size:0.8rem;color:var(--text-secondary);" id="selected-slot-summary">Showing all active centers and Zoom links for Grade 11 (O/L)</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="schedule-join-selected-btn">Join Live Zoom Room</button>
+            </div>
+            <div class="center-details-grid" id="center-details-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. RECORDED VIDEO LESSONS ==================== -->
+        <section class="page-section" id="page-lessons">
+          <div class="page-header-row">
+            <h1 class="page-heading">Recorded Lessons &amp; Tutes Library</h1>
+            <span class="badge badge-blue" id="lessons-count-badge">6 Lessons Available</span>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label for="lesson-grade-select">Select Grade</label>
+              <select id="lesson-grade-select" class="select-input">
+                <option value="all">All Grades (6 - 11)</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11" selected>Grade 11</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="lesson-topic-select">Topic</label>
+              <select id="lesson-topic-select" class="select-input">
+                <option value="all">Geometry / Algebra / Trigonometry</option>
+                <option value="Trigonometry">Trigonometry (ත්‍රිකෝණමිතිය)</option>
+                <option value="Algebra">Algebra (වීජ ගණිතය)</option>
+                <option value="Geometry">Geometry (ජ්‍යාමිතිය)</option>
+                <option value="Statistics">Statistics &amp; Probability (සංඛ්‍යානය)</option>
+              </select>
+            </div>
+
+            <div class="filter-group" style="flex:1;min-width:200px;">
+              <label for="lesson-search-input">Search Lessons</label>
+              <input type="search" id="lesson-search-input" class="text-input" placeholder="Search Sinhala or English topic..." style="width:100%;" />
+            </div>
+          </div>
+
+          <div class="lessons-layout">
+            <div class="lessons-grid" id="lessons-grid"></div>
+
+            <aside class="card materials-sidebar">
+              <h3 class="card-title">Study Materials &amp; Tutes</h3>
+              <div class="tute-list" id="sidebar-tutes-list"></div>
+              <button class="btn btn-secondary btn-sm" style="width:100%;margin-top:14px;" data-goto="tutes">
+                View All Tutes &amp; Past Papers
+              </button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 4. TUTES & PAPERS ==================== -->
+        <section class="page-section" id="page-tutes">
+          <div class="page-header-row">
+            <h1 class="page-heading">Tutes, Evaluation &amp; O/L Past Papers</h1>
+            <div class="filter-tabs" id="tutes-category-tabs">
+              <button class="tab-btn active" data-cat="all">All Materials</button>
+              <button class="tab-btn" data-cat="tute">Theory Tutes</button>
+              <button class="tab-btn" data-cat="paper">Evaluation Papers</button>
+              <button class="tab-btn" data-cat="past">Past Papers</button>
+            </div>
+          </div>
+          <div class="tutes-grid" id="tutes-full-grid"></div>
+        </section>
+
+        <!-- ==================== 5. PAYMENTS & FEES ==================== -->
+        <section class="page-section" id="page-payments">
+          <h1 class="page-heading">Payments, Attendance &amp; Marks</h1>
+
+          <div class="payments-grid">
+            <!-- Column 1: Digital Student ID Card -->
+            <div class="student-id-card">
+              <div class="id-card-header">
+                <div class="id-card-emblem">
+                  <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="8.5" r="3" stroke="currentColor" stroke-width="2.6"/>
+                    <path d="M18.2 11.2L10.5 34M21.8 11.2L29.5 34" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M9 24.5C15.5 27.8 24.5 27.8 31 24.5" stroke="#2568c7" stroke-width="2.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="id-card-body">
+                <div class="id-brand">NAMAL SIR MATHS</div>
+                <div class="qr-frame" id="student-qr-container" aria-label="Student Attendance QR Code"></div>
+                <div class="id-details-list">
+                  <div>• <strong>STUDENT ID:</strong> NS-2024-8902</div>
+                  <div>• <strong>Name:</strong> <span id="id-card-name">Sandun Perera</span></div>
+                  <div>• <strong>Grade:</strong> <span id="id-card-grade">Grade 11</span></div>
+                  <div>• <strong>Status:</strong> <span class="status-active-text">Active</span></div>
+                </div>
+              </div>
+              <div class="id-card-footer">
+                <button id="download-id-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download Student ID
+                </button>
+              </div>
+            </div>
+
+            <!-- Column 2: Monthly Class Fee Payment -->
+            <div class="card">
+              <h2 class="card-title">Monthly Class Fee Payment</h2>
+
+              <div class="bank-box">
+                <div class="bank-head">
+                  <span class="bank-head-title">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue-700)" stroke-width="2.2"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+                    Bank Details
+                  </span>
+                  <button class="btn btn-secondary btn-sm" id="copy-bank-btn">Copy Acc No</button>
+                </div>
+                <div class="bank-lines">
+                  <div><strong>Bank:</strong> Bank of Ceylon (BOC) — Gampaha</div>
+                  <div><strong>Account No:</strong> 0003000602023</div>
+                  <div><strong>Account Name:</strong> Namal Sir Maths Academy</div>
+                  <div><strong>Monthly Fee:</strong> Rs. 3,500 (Ref: NS-2024-8902)</div>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                <span style="font-size:0.84rem;font-weight:700;color:var(--navy-900);">Upload Payment Slip</span>
+                <select id="slip-month-select" class="select-input" style="height:32px;min-width:128px;font-size:0.78rem;padding:0 8px;">
+                  <option value="March 2026">March 2026</option>
+                  <option value="April 2026">April 2026</option>
+                  <option value="May 2026">May 2026</option>
+                </select>
+              </div>
+
+              <div class="upload-zone" id="slip-upload-zone" role="button" tabindex="0">
+                <input type="file" id="slip-file-input" accept="image/*,.pdf" hidden />
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue-600)" stroke-width="2" style="margin:0 auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="upload-zone-title">Upload Payment Slip</div>
+                <div class="upload-zone-sub">Drag &amp; drop or click to select receipt (JPG, PNG, PDF)</div>
+              </div>
+
+              <button class="btn btn-primary pay-online-btn" id="pay-online-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                Pay Online via Card / LankaQR
+              </button>
+
+              <table class="receipt-table">
+                <thead>
+                  <tr>
+                    <th>Date / Month</th>
+                    <th>Receipt Status</th>
+                  </tr>
+                </thead>
+                <tbody id="receipt-table-body"></tbody>
+              </table>
+            </div>
+
+            <!-- Column 3: Performance & Progress Tracking -->
+            <div class="card">
+              <h2 class="card-title">Performance &amp; Progress Tracking</h2>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:10px;">Exam Score / Progress Chart</div>
+
+              <div class="chart-container">
+                <div class="bar-chart" id="progress-bar-chart">
+                  <div class="chart-y-axis">
+                    <span>100</span>
+                    <span>75</span>
+                    <span>50</span>
+                    <span>25</span>
+                    <span>0</span>
+                  </div>
+                </div>
+                <div class="bar-labels" id="progress-bar-labels"></div>
+              </div>
+
+              <div class="attendance-mini-box">
+                <div class="attendance-mini-qr" id="mini-qr-container"></div>
+                <div class="attendance-mini-info">
+                  <h4>QR Code Attendance Log</h4>
+                  <p>Total Days: <strong>12/12</strong><br/>Attendance: <strong style="color:var(--emerald-600);">100%</strong></p>
+                  <button class="btn btn-secondary btn-sm" style="margin-top:8px;" id="view-attendance-log-btn">View Check-in Log</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. QUIZ & MARKS ==================== -->
+        <section class="page-section" id="page-quiz">
+          <div class="page-header-row">
+            <h1 class="page-heading">Interactive Maths Quiz &amp; Exam Marks</h1>
+            <span class="badge badge-success" id="quiz-avg-pill">Current Average: 88%</span>
+          </div>
+
+          <div class="quiz-layout">
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <div>
+                  <h2 class="card-title" style="margin-bottom:2px;">Grade 11 Quick Assessment — Quadratic &amp; Trig</h2>
+                  <p style="font-size:0.8rem;color:var(--text-secondary);">Answer all 4 O/L practice questions to update your live progress score.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="reset-quiz-btn">Reset</button>
+              </div>
+              <div id="quiz-questions-container"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;">
+                <div id="quiz-result-msg" style="font-size:0.86rem;font-weight:700;color:var(--navy-900);"></div>
+                <button class="btn btn-primary" id="submit-quiz-btn">Submit Answers</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Monthly Evaluation Marks</h2>
+              <table class="receipt-table">
+                <thead>
+                  <tr>
+                    <th>Assessment</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. PROFILE ==================== -->
+        <section class="page-section" id="page-profile">
+          <h1 class="page-heading">Student Profile &amp; Account</h1>
+
+          <div class="profile-grid">
+            <div class="card" style="text-align:center;">
+              <img src="assets/student-avatar.jpg" alt="Sandun Perera" style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:3px solid var(--blue-100);" />
+              <h2 style="font-size:1.08rem;font-weight:800;color:var(--navy-900);" id="profile-display-name">Sandun Perera</h2>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:3px;" id="profile-display-grade">Grade 11 (O/L) • NS-2024-8902</p>
+              <div style="margin-top:12px;">
+                <span class="badge badge-success">● Active Student</span>
+              </div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);text-align:left;font-size:0.8rem;color:var(--text-secondary);display:grid;gap:6px;">
+                <div><strong>Enrolled Mode:</strong> Online Zoom + Gampaha</div>
+                <div><strong>Medium:</strong> Sinhala / English</div>
+                <div><strong>Joined:</strong> January 2024</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Personal &amp; Guardian Information</h2>
+              <form id="profile-form" class="form-grid">
+                <div class="form-field">
+                  <label for="pf-name">Full Name</label>
+                  <input type="text" id="pf-name" class="text-input" value="Sandun Perera" required />
+                </div>
+                <div class="form-field">
+                  <label for="pf-grade">Grade</label>
+                  <select id="pf-grade" class="select-input">
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11 - O/L" selected>Grade 11 - O/L</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="pf-school">School</label>
+                  <input type="text" id="pf-school" class="text-input" value="Bandaranayake College, Gampaha" />
+                </div>
+                <div class="form-field">
+                  <label for="pf-center">Primary Physical Center</label>
+                  <select id="pf-center" class="select-input">
+                    <option value="Gampaha Center" selected>Gampaha Center</option>
+                    <option value="Colombo Center">Colombo Center</option>
+                    <option value="Kurunegala Center">Kurunegala Center</option>
+                    <option value="Online Only (Zoom)">Online Only (Zoom)</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="pf-phone">Student / WhatsApp Number</label>
+                  <input type="tel" id="pf-phone" class="text-input" value="+94 77 458 2190" />
+                </div>
+                <div class="form-field">
+                  <label for="pf-guardian">Guardian Contact</label>
+                  <input type="tel" id="pf-guardian" class="text-input" value="+94 71 320 8841" />
+                </div>
+                <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;margin-top:6px;">
+                  <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Universal Modal -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
