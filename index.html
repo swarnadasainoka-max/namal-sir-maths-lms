@@ -40,7 +40,6 @@
         <div class="landing-nav-actions">
           <button type="button" class="btn btn-outline btn-sm" id="landing-login-btn">Student Login</button>
           <button type="button" class="btn btn-amber btn-sm" id="landing-register-btn">Register Now</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="open-admin-nav-btn" title="Instructor Admin Panel">🔒 Sir Admin</button>
         </div>
       </div>
     </header>
@@ -189,7 +188,44 @@
       </div>
     </section>
 
-    <!-- Contact Footer -->
+    <!-- Official 2027 Class Posters Showcase (Red Posters) -->
+    <div class="posters-section" id="landing-posters">
+      <section class="landing-section">
+        <div class="page-header-row">
+          <div>
+            <h2 class="page-heading" style="margin-bottom:4px;">හිතට තිතට ගණිතය — 2027 නව පන්ති කාලසටහන (නැණස — කොටියාකුඹුර)</h2>
+            <p style="font-size:0.88rem;color:var(--text-secondary);">ධනුෂ්ක නාමල් සර් — වායුසමනය කරන ලද සුවපහසු පන්ති කාමරයක් තුළ 6 සිට 11 ශ්‍රේණිය දක්වා ගණිතය.</p>
+          </div>
+          <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Say Hello: 070 381 9697</a>
+        </div>
+
+        <div class="posters-showcase-grid">
+          <article class="poster-card" data-zoom-poster="assets/poster-hithata-thithata.jpg" data-poster-title="හිතට තිතට ගණිතය — නාමල් සර් (නැණස — කොටියාකුඹුර)">
+            <img src="assets/poster-hithata-thithata.jpg" alt="හිතට තිතට ගණිතය — නාමල් සර් (නැණස කොටියාකුඹුර)" loading="lazy" />
+            <div class="poster-card-foot">
+              <div>
+                <div style="font-size:0.9rem;font-weight:800;color:var(--navy-900);">හිතට තිතට ගණිතය — නාමල් සර්</div>
+                <div style="font-size:0.76rem;color:var(--text-secondary);">නැණස — කොටියාකුඹුර • Say Hello: 070 381 9697</div>
+              </div>
+              <span class="badge badge-blue">Click to Zoom</span>
+            </div>
+          </article>
+
+          <article class="poster-card" data-zoom-poster="assets/poster-2027-timetable.jpg" data-poster-title="ගණිතය 2027 — 6 සිට 11 ශ්‍රේණි කාලසටහන (නැණස — කොටියාකුඹුර)">
+            <img src="assets/poster-2027-timetable.jpg" alt="ගණිතය 2027 6-11 ශ්‍රේණි කාලසටහන — ධනුෂ්ක නාමල්" loading="lazy" />
+            <div class="poster-card-foot">
+              <div>
+                <div style="font-size:0.9rem;font-weight:800;color:var(--navy-900);">2027 පන්ති කාලසටහන (6 – 11 ශ්‍රේණි)</div>
+                <div style="font-size:0.76rem;color:var(--text-secondary);">COOL එකේ ඉගෙන ගන්න • ධනුෂ්ක නාමල් (SLTS)</div>
+              </div>
+              <span class="badge badge-amber">2027 Schedule</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact Footer (Student & Public Only) -->
     <footer class="landing-footer" id="landing-contact">
       <div class="landing-footer-inner">
         <div>
@@ -201,7 +237,6 @@
             WhatsApp / Voice: 070 381 9697
           </a>
           <button type="button" class="btn btn-amber btn-sm" data-enter-lms="dashboard">Student LMS Portal</button>
-          <button type="button" class="btn btn-outline btn-sm" id="open-admin-footer-btn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.28);">🔒 Sir Admin Panel</button>
         </div>
       </div>
     </footer>
@@ -915,6 +950,7 @@
           </button>
           <span class="topbar-breadcrumb" id="admin-topbar-title">Admin Overview</span>
           <span class="admin-mode-pill">● SIR ONLY MODE</span>
+          <span class="badge badge-success" id="admin-db-status-badge">☁️ Cloud DB Connecting...</span>
         </div>
 
         <div style="display:flex;align-items:center;gap:10px;">
@@ -1425,18 +1461,22 @@
             </div>
 
             <div class="card">
-              <h2 class="card-title">🔒 Change Sir's Admin Username / Gmail &amp; Password</h2>
-              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">Keep your login credentials private so only Namal Sir can sign in to this Admin Panel.</p>
+              <h2 class="card-title">🔒 Change Sir's Admin Username, Gmail &amp; Password</h2>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:14px;">Namal Sir can sign in using either the Username or Gmail below. Saved securely to your Cloud Database.</p>
               <form id="admin-pin-form" style="display:grid;gap:12px;">
                 <div class="form-field">
-                  <label for="pin-username">Instructor Username or Gmail</label>
+                  <label for="pin-username">Instructor Username</label>
                   <input type="text" id="pin-username" class="text-input" value="namal" required />
                 </div>
                 <div class="form-field">
-                  <label for="pin-new">New Admin Password</label>
-                  <input type="password" id="pin-new" class="text-input" placeholder="Enter new password (min 6 chars)" minlength="6" required />
+                  <label for="pin-gmail">Instructor Gmail Address</label>
+                  <input type="email" id="pin-gmail" class="text-input" value="namalsirmaths@gmail.com" required />
                 </div>
-                <button type="submit" class="btn btn-primary">Save New Login Credentials</button>
+                <div class="form-field">
+                  <label for="pin-new">New Admin Password (leave blank to keep current)</label>
+                  <input type="password" id="pin-new" class="text-input" placeholder="Enter new password (min 6 chars)" minlength="6" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Credentials to Cloud DB</button>
               </form>
             </div>
           </div>

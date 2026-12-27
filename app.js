@@ -961,14 +961,16 @@
   /* ---------- 4. Tutes & Papers Library ---------- */
   function triggerTuteDownload(tuteId) {
     const t = TUTES.find((item) => item.id === tuteId) || TUTES[0];
-    if (t.pdfDataUrl) {
+    if (t.pdfUrl || t.pdfDataUrl) {
       const a = document.createElement('a');
-      a.href = t.pdfDataUrl;
+      a.href = t.pdfUrl || t.pdfDataUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
       a.download = t.name;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast(`Downloaded ${t.name}`, 'success');
+      showToast(`Opening ${t.name}`, 'success');
       return;
     }
     downloadRealPdf(t.name, t.name.replace('.pdf', ''), [
@@ -1086,26 +1088,42 @@
     }
   }
 
+  function cloudPost(payload) {
+    return fetch('/api/db', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+  }
+
   function handleSlipUpload(file) {
     if (!file) return;
     const month = document.getElementById('slip-month-select').value;
-    state.receipts.push({
+    const feeAmt = state.bankDetails?.fee || 'Rs. 3,500';
+    const slip = {
+      studentId: state.student.id || 'Student',
+      studentName: state.student.name || 'Student',
+      phone: state.student.phone || '',
       month,
-      amount: 'Rs. 3,500',
+      amount: feeAmt,
       status: 'Pending Verification',
       method: `Slip (${file.name.slice(0, 18)})`,
-    });
-    // Mark fee task done automatically if present
+    };
+    state.receipts.unshift(slip);
     const feeTask = state.tasks.find((t) => t.id === 't2');
     if (feeTask) feeTask.done = true;
     saveState();
     renderPaymentsAndChart();
     syncDashboardStats();
-    showToast(`Payment slip uploaded for ${month}!`, 'success');
+    cloudPost({ action: 'submit_slip', slip });
+    showToast(`Payment slip uploaded for ${month} & synced to Sir!`, 'success');
   }
 
   function openOnlinePayModal() {
     const month = document.getElementById('slip-month-select').value;
+    const feeAmt = state.bankDetails?.fee || 'Rs. 3,500';
     const html = `
       <div style="display:grid;gap:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:var(--blue-50);border:1px solid var(--blue-100);">
@@ -1113,7 +1131,7 @@
             <div style="font-size:0.76rem;font-weight:700;color:var(--blue-700);">MONTHLY CLASS FEE</div>
             <div style="font-size:0.95rem;font-weight:800;color:var(--navy-900);">${month} — ${state.student.grade}</div>
           </div>
-          <div style="font-size:1.2rem;font-weight:800;color:var(--navy-900);">Rs. 3,500</div>
+          <div style="font-size:1.2rem;font-weight:800;color:var(--navy-900);">${feeAmt}</div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -1134,7 +1152,7 @@
 
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button class="btn btn-outline" id="cancel-pay-btn">Cancel</button>
-          <button class="btn btn-primary" id="confirm-pay-btn">Complete Payment (Rs. 3,500)</button>
+          <button class="btn btn-primary" id="confirm-pay-btn">Complete Payment (${feeAmt})</button>
         </div>
       </div>
     `;
@@ -1155,19 +1173,24 @@
 
     document.getElementById('cancel-pay-btn').addEventListener('click', closeModal);
     document.getElementById('confirm-pay-btn').addEventListener('click', () => {
-      state.receipts.push({
+      const slip = {
+        studentId: state.student.id || 'Student',
+        studentName: state.student.name || 'Student',
+        phone: state.student.phone || '',
         month,
-        amount: 'Rs. 3,500',
+        amount: feeAmt,
         status: 'Verified',
         method: chosenMethod,
-      });
+      };
+      state.receipts.unshift(slip);
       const feeTask = state.tasks.find((t) => t.id === 't2');
       if (feeTask) feeTask.done = true;
       saveState();
       renderPaymentsAndChart();
       syncDashboardStats();
+      cloudPost({ action: 'submit_slip', slip });
       closeModal();
-      showToast(`${month} fee paid via ${chosenMethod} and verified!`, 'success');
+      showToast(`${month} fee paid via ${chosenMethod} and synced to Cloud DB!`, 'success');
     });
   }
 
@@ -1356,6 +1379,7 @@
         };
         state.profileCreated = true;
         saveState();
+        cloudPost({ action: 'register_student', student: state.student });
         window.dispatchEvent(new CustomEvent('namal-student-registered', { detail: { ...state.student } }));
         refreshAllStudentViews();
         closeModal();
@@ -1367,6 +1391,26 @@
 
   /* ---------- Event Listeners & Initialization ---------- */
   function initEventListeners() {
+    // Red Posters Lightbox Zoom on Home Page
+    document.querySelectorAll('[data-zoom-poster]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.zoomPoster;
+        const title = card.dataset.posterTitle || '2027 Class Poster';
+        openModal(
+          title,
+          `<div style="text-align:center;">
+            <img src="${src}" alt="${title}" style="max-height:74vh;width:auto;margin:0 auto;border-radius:12px;" />
+            <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp: 070 381 9697</a>
+              <button type="button" class="btn btn-primary btn-sm" id="poster-modal-join-btn">Create Student Profile &amp; Join</button>
+            </div>
+          </div>`,
+          true
+        );
+        document.getElementById('poster-modal-join-btn')?.addEventListener('click', () => openAuthModal('register'));
+      });
+    });
+
     // Public Landing Page CTAs
     document.querySelectorAll('[data-enter-lms]').forEach((btn) => {
       btn.addEventListener('click', () => enterLms(btn.dataset.enterLms, btn.dataset.gradePreset || null));
@@ -1482,14 +1526,16 @@
     });
 
     document.getElementById('student-download-timetable-pdf')?.addEventListener('click', () => {
-      if (state.timetablePdf?.dataUrl) {
+      if (state.timetablePdf?.url || state.timetablePdf?.dataUrl) {
         const a = document.createElement('a');
-        a.href = state.timetablePdf.dataUrl;
+        a.href = state.timetablePdf.url || state.timetablePdf.dataUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
         a.download = state.timetablePdf.name || 'Namal-Sir-Maths-Timetable.pdf';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        showToast(`Downloaded ${state.timetablePdf.name}`, 'success');
+        showToast(`Opening ${state.timetablePdf.name}`, 'success');
         return;
       }
       downloadRealPdf(
@@ -1572,12 +1618,15 @@
       });
       const pct = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
       state.quizSubmitted = true;
-      state.marks.push({
+      const newMark = {
+        studentId: state.student.id || '',
         label: 'Quiz',
         title: `Quick Practice Quiz (${correct}/${QUIZ_QUESTIONS.length})`,
         score: pct,
-      });
+      };
+      state.marks.push(newMark);
       saveState();
+      cloudPost({ action: 'submit_quiz_mark', mark: newMark });
       document.getElementById('quiz-result-msg').textContent = `You scored ${correct}/${QUIZ_QUESTIONS.length} (${pct}%)! Progress chart updated.`;
       document.getElementById('nav-quiz-badge').style.display = 'none';
       renderQuizAndMarks();
@@ -1596,15 +1645,16 @@
     // Profile form save
     document.getElementById('profile-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      state.student.name = document.getElementById('pf-name').value.trim() || 'Sandun Perera';
+      state.student.name = document.getElementById('pf-name').value.trim() || state.student.name;
       state.student.grade = document.getElementById('pf-grade').value;
       state.student.school = document.getElementById('pf-school').value.trim();
       state.student.center = document.getElementById('pf-center').value;
       state.student.phone = document.getElementById('pf-phone').value.trim();
       state.student.guardian = document.getElementById('pf-guardian').value.trim();
       saveState();
+      cloudPost({ action: 'register_student', student: state.student });
       syncStudentIdentity();
-      showToast('Profile details saved successfully!', 'success');
+      showToast('Profile saved to Cloud Database!', 'success');
     });
 
     // Live countdown ticker on hero banner
@@ -1674,6 +1724,63 @@
     applyAdminConfigToStudentUi();
   }
 
+  async function syncFromCloudDb() {
+    try {
+      const sid = encodeURIComponent(state.student?.id || '');
+      const resp = await fetch(`/api/db${sid ? `?studentId=${sid}` : ''}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const cloud = await resp.json();
+      if (!cloud || typeof cloud !== 'object') return;
+
+      if (cloud.liveClass) state.liveClass = cloud.liveClass;
+      if (cloud.bankDetails) state.bankDetails = cloud.bankDetails;
+      if (cloud.timetablePdf !== undefined) state.timetablePdf = cloud.timetablePdf;
+      if (Array.isArray(cloud.announcements)) state.announcements = cloud.announcements;
+
+      if (Array.isArray(cloud.timetable) && cloud.timetable.length) {
+        TIMETABLE.length = 0;
+        cloud.timetable.forEach((x) => TIMETABLE.push(x));
+        state.customTimetable = [...TIMETABLE];
+      }
+      if (Array.isArray(cloud.centers) && cloud.centers.length) {
+        CENTERS.length = 0;
+        cloud.centers.forEach((x) => CENTERS.push(x));
+        state.customCenters = [...CENTERS];
+      }
+      if (Array.isArray(cloud.lessons) && cloud.lessons.length) {
+        LESSONS.length = 0;
+        cloud.lessons.forEach((x) => LESSONS.push(x));
+        state.customLessons = [...LESSONS];
+      }
+      if (Array.isArray(cloud.tutes) && cloud.tutes.length) {
+        TUTES.length = 0;
+        cloud.tutes.forEach((x) => TUTES.push(x));
+        state.customTutes = [...TUTES];
+      }
+      if (Array.isArray(cloud.quizQuestions) && cloud.quizQuestions.length) {
+        QUIZ_QUESTIONS.length = 0;
+        cloud.quizQuestions.forEach((x) => QUIZ_QUESTIONS.push(x));
+        state.customQuizQuestions = [...QUIZ_QUESTIONS];
+      }
+      if (Array.isArray(cloud.receipts) && state.student?.id) {
+        state.receipts = cloud.receipts;
+      }
+      if (Array.isArray(cloud.marks) && cloud.marks.length) {
+        state.marks = cloud.marks;
+      }
+      if (Array.isArray(cloud.attendanceLog) && state.student?.id) {
+        ATTENDANCE_LOG.length = 0;
+        cloud.attendanceLog.forEach((x) => ATTENDANCE_LOG.push(x));
+        state.attendanceLog = [...ATTENDANCE_LOG];
+      }
+
+      saveState();
+      refreshAllStudentViews();
+    } catch {
+      // Offline / static local preview fallback uses localStorage silently
+    }
+  }
+
   /* ---------- Bootstrap ---------- */
   function init() {
     // Hydrate admin-edited arrays if saved in state
@@ -1702,7 +1809,6 @@
       state.attendanceLog.forEach((item) => ATTENDANCE_LOG.push(item));
     }
 
-    // Set initial active schedule tab to "All Grades" so all 6 real 2027 Kotiyakumbura classes show
     document.querySelectorAll('#schedule-grade-tabs .tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.grade === selectedScheduleGrade);
     });
@@ -1713,6 +1819,8 @@
     window.NamalLMS = {
       getState: () => state,
       saveState,
+      cloudPost,
+      syncFromCloudDb,
       TIMETABLE,
       CENTERS,
       LESSONS,
@@ -1727,6 +1835,8 @@
       enterLms,
     };
 
+    syncFromCloudDb();
+
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash && PAGE_TITLES[initialHash]) {
       enterLms(initialHash);
@@ -1735,4 +1845,5 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
 
