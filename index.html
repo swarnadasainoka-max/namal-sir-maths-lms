@@ -3,16 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Namal Sir | Maths Classes — Student LMS Portal</title>
+  <title>Namal Sir | Maths Classes — Grade 6-11 Website &amp; Student LMS Portal</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E%3Ccircle cx='20' cy='8.5' r='3' stroke='%23142c52' stroke-width='3'/%3E%3Cpath d='M18.2 11.2L10.5 34M21.8 11.2L29.5 34' stroke='%23142c52' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M9 24.5C15.5 27.8 24.5 27.8 31 24.5' stroke='%232568c7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <meta name="description" content="All-in-One Learning Management System for Grade 6 - 11 Mathematics Students (Online Zoom & Physical Classes) by Namal Sir." />
+  <meta name="description" content="Namal Sir Mathematics — Grade 6 - 11 Maths Classes (Online Zoom & Physical) and All-in-One Student LMS Portal. WhatsApp: +94 70 381 9697." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <!-- ======================================================================
+       VIEW A: PUBLIC WEBSITE LANDING PAGE (namalsirmaths.lk)
+       ====================================================================== -->
+  <div class="landing-shell" id="landing-view">
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <a href="#home" class="landing-brand" id="landing-brand-link">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="8.5" r="3" stroke="currentColor" stroke-width="2.6"/>
+            <path d="M18.2 11.2L10.5 34M21.8 11.2L29.5 34" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M9 24.5C15.5 27.8 24.5 27.8 31 24.5" stroke="#2568c7" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span>NAMAL SIR | MATHS</span>
+        </a>
+
+        <nav class="landing-links" aria-label="Main Website Navigation">
+          <a href="#home" class="landing-link active">Home</a>
+          <a href="#landing-classes" class="landing-link">Grade 6-11 Classes</a>
+          <button type="button" class="landing-link" data-enter-lms="schedule">Timetable</button>
+          <button type="button" class="landing-link" data-enter-lms="dashboard">LMS Portal</button>
+          <button type="button" class="landing-link" data-enter-lms="tutes">Tutes &amp; Papers</button>
+          <a href="#landing-contact" class="landing-link">Contact</a>
+        </nav>
+
+        <div class="landing-nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="landing-login-btn">Student Login</button>
+          <button type="button" class="btn btn-amber btn-sm" id="landing-register-btn">Register Now</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="landing-hero" id="home">
+      <div class="landing-hero-inner">
+        <div>
+          <h1 class="hero-eyebrow">NAMAL SIR</h1>
+          <div class="hero-subbrand">MATHEMATICS</div>
+          <div class="hero-sinhala-line">Grade 6 - 11 Maths Classes | 6 - 11 ශ්‍රේණි ගණිතය</div>
+          <div class="hero-tags-line">Theory • Revision • Paper Class | Zoom Online &amp; Physical Classes across Sri Lanka</div>
+          <p class="hero-desc">
+            ගණිතයේ විශිෂ්ටතමයාගෙන් සරලවම ඉගෙන ගන්න. Building strong mathematical foundations from Grade 6 up to O/L Grade 11 success.
+          </p>
+
+          <div class="hero-pill-row">
+            <span class="hero-grade-pill">🎓 Grade 6, 7, 8 (Foundations)</span>
+            <span class="hero-grade-pill">📘 Grade 9, 10 (O/L Prep)</span>
+            <span class="hero-grade-pill">🏆 Grade 11 (O/L Theory &amp; Paper Class)</span>
+          </div>
+
+          <div>
+            <span class="hero-mode-pill">📹 Zoom Live Classes &amp; Physical Classes (Colombo, Gampaha &amp; Kurunegala)</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="hero-enroll-btn">Enroll Now (Join Class)</button>
+            <button type="button" class="btn btn-outline" data-enter-lms="schedule">View Timetable</button>
+            <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.82 1.57 5.38L2.5 22l4.75-1.04A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.69-1.42 1.32-1.95 1.4-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>
+              WhatsApp: +94 70 381 9697
+            </a>
+          </div>
+
+          <ul class="hero-checks">
+            <li><span class="hero-check-dot">✓</span> Easy-to-understand teaching style</li>
+            <li><span class="hero-check-dot">✓</span> Live Zoom Classes &amp; Recorded Videos</li>
+            <li><span class="hero-check-dot">✓</span> Printed Tutes &amp; PDF Exercises</li>
+            <li><span class="hero-check-dot">✓</span> Regular Tests, Term Papers &amp; Progress Reports</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual-card">
+          <img src="assets/namal-sir-hero.jpg" alt="Namal Sir teaching Mathematics at chalkboard" />
+          <div class="hero-visual-caption">
+            <div>
+              <div style="font-size:0.92rem;font-weight:800;color:var(--navy-900);">Namal Sir — Mathematics Specialist</div>
+              <div style="font-size:0.78rem;color:var(--text-secondary);">Grade 6 - 11 Online &amp; Physical Student LMS Portal</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" data-enter-lms="dashboard">Open LMS Portal →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievement Stats Strip -->
+    <div class="landing-stats-bar">
+      <div class="landing-stat-item">
+        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div>
+          <div class="landing-stat-num">12+</div>
+          <div class="landing-stat-lbl">Years Teaching</div>
+        </div>
+      </div>
+      <div class="landing-stat-item">
+        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>
+          <div class="landing-stat-num">10,000+</div>
+          <div class="landing-stat-lbl">Students Guided</div>
+        </div>
+      </div>
+      <div class="landing-stat-item">
+        <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div>
+          <div class="landing-stat-num">98%</div>
+          <div class="landing-stat-lbl">O/L Pass Rate</div>
+        </div>
+      </div>
+      <div class="landing-stat-item">
+        <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div>
+          <div class="landing-stat-num">Physical &amp; Zoom</div>
+          <div class="landing-stat-lbl">Integrated LMS Portal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Class Programs Section -->
+    <section class="landing-section" id="landing-classes">
+      <div class="page-header-row">
+        <div>
+          <h2 class="page-heading" style="margin-bottom:4px;">Grade 6 - 11 Mathematics Programs</h2>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">Structured theory lessons, weekly recorded videos, downloadable PDF tutes, and timed O/L model papers.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-enter-lms="dashboard">Launch Student LMS Portal →</button>
+      </div>
+
+      <div class="landing-cards-grid">
+        <article class="card card-interactive class-tier-card">
+          <div class="tier-icon-box">6-8</div>
+          <div>
+            <h3 style="font-size:1.05rem;font-weight:800;color:var(--navy-900);">Grade 6, 7 &amp; 8 Maths</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Primary &amp; Lower Secondary — Strong arithmetic, geometry &amp; algebra foundations with interactive Zoom classes.</p>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-enter-lms="schedule" data-grade-preset="6-8">View Timetable</button>
+            <button type="button" class="btn btn-outline btn-sm" data-enter-lms="lessons">Video Library</button>
+          </div>
+        </article>
+
+        <article class="card card-interactive class-tier-card">
+          <div class="tier-icon-box">9-10</div>
+          <div>
+            <h3 style="font-size:1.05rem;font-weight:800;color:var(--navy-900);">Grade 9 &amp; 10 Maths</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">O/L Core Theory — Complete syllabus coverage, printed &amp; PDF tutes, and monthly evaluation papers.</p>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-enter-lms="schedule" data-grade-preset="9-10">View Timetable</button>
+            <button type="button" class="btn btn-outline btn-sm" data-enter-lms="lessons">Video Library</button>
+          </div>
+        </article>
+
+        <article class="card card-interactive class-tier-card">
+          <div class="tier-icon-box" style="background:var(--amber-100);color:var(--amber-600);">O/L</div>
+          <div>
+            <h3 style="font-size:1.05rem;font-weight:800;color:var(--navy-900);">Grade 11 O/L Revision</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">Theory &amp; Paper Class — Past paper discussions, speed revision, QR attendance &amp; progress tracking for an "A" pass.</p>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:auto;padding-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" data-enter-lms="dashboard">Enter Grade 11 LMS</button>
+            <button type="button" class="btn btn-outline btn-sm" data-enter-lms="tutes">Past Papers</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer class="landing-footer" id="landing-contact">
+      <div class="landing-footer-inner">
+        <div>
+          <div style="font-size:1.08rem;font-weight:800;color:#ffffff;">NAMAL SIR | MATHS CLASSES</div>
+          <div style="font-size:0.82rem;opacity:0.85;margin-top:4px;">Physical Centers: Gampaha • Colombo (Nugegoda) • Kurunegala &amp; Islandwide Zoom Live</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+            WhatsApp Support: +94 70 381 9697
+          </a>
+          <button type="button" class="btn btn-amber btn-sm" data-enter-lms="dashboard">Student LMS Login</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       VIEW B: STUDENT LMS PORTAL (Internal Pages)
+       ====================================================================== -->
+  <div class="app-shell view-hidden" id="lms-view">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
@@ -70,6 +253,14 @@
       </nav>
 
       <div class="sidebar-footer">
+        <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="sidebar-wa-badge" id="sidebar-whatsapp-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;"><path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.82 1.57 5.38L2.5 22l4.75-1.04A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.69-1.42 1.32-1.95 1.4-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>
+          <div>
+            <span class="sidebar-wa-title">WhatsApp Support</span>
+            <span class="sidebar-wa-num">+94 70 381 9697</span>
+          </div>
+        </a>
+
         <div class="grade-chip">
           <span class="grade-chip-dot"></span>
           <div class="grade-chip-info">
@@ -88,6 +279,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <span class="topbar-breadcrumb" id="topbar-title">Student Dashboard</span>
+          <button type="button" class="btn btn-outline btn-sm" id="back-to-website-btn" style="margin-left:6px;">← Main Website</button>
         </div>
 
         <div class="topbar-right">
@@ -185,14 +377,14 @@
               <h3 class="card-title">Recent Video Recording</h3>
               <div class="recent-video-row">
                 <div class="mini-thumb">
-                  <img src="assets/lesson-quadratic.jpg" alt="Quadratic Equations Recording" />
+                  <img src="assets/lesson-quadratic.jpg" alt="Namal Sir teaching Quadratic Equations" />
                   <span class="play-circle-sm">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                   </span>
                 </div>
                 <div>
                   <div class="recent-video-title">වර්ගජ සමීකරණ (Quadratic Equations)</div>
-                  <div class="recent-video-sub">Lesson 05 • 1h 28m • Watch now</div>
+                  <div class="recent-video-sub">Lesson 05 • Namal Sir • 1h 28m</div>
                 </div>
               </div>
             </article>
@@ -209,7 +401,7 @@
             </article>
           </div>
 
-          <!-- Bottom Row: Attendance, Quiz Score, Pending Tasks -->
+          <!-- Bottom Row: Attendance, Quiz Score, Pending Tasks + WhatsApp Sir -->
           <div class="dashboard-stats-grid">
             <article class="card card-interactive stat-card" id="stat-attendance-card">
               <div class="stat-icon green">
@@ -240,6 +432,16 @@
                 <div class="stat-value amber" id="stat-tasks-val">2</div>
               </div>
             </article>
+
+            <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="whatsapp-card-btn" id="dash-whatsapp-btn">
+              <div class="wa-icon-circle" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.82 1.57 5.38L2.5 22l4.75-1.04A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.69-1.42 1.32-1.95 1.4-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>
+              </div>
+              <div>
+                <div class="wa-card-label">WhatsApp Sir:</div>
+                <div class="wa-card-number">+94 70 381 9697</div>
+              </div>
+            </a>
           </div>
         </section>
 
@@ -270,12 +472,20 @@
           <div class="center-details-card" id="center-details-card">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
               <div>
-                <h2 style="font-size:1rem;font-weight:800;color:var(--navy-900);">Center Details &amp; Zoom Access</h2>
+                <h2 style="font-size:1rem;font-weight:800;color:var(--navy-900);">Center Details &amp; Contact</h2>
                 <p style="font-size:0.8rem;color:var(--text-secondary);" id="selected-slot-summary">Showing all active centers and Zoom links for Grade 11 (O/L)</p>
               </div>
               <button class="btn btn-primary btn-sm" id="schedule-join-selected-btn">Join Live Zoom Room</button>
             </div>
             <div class="center-details-grid" id="center-details-grid"></div>
+
+            <div class="wa-banner-bar">
+              <span class="wa-banner-text">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.49 2 12c0 1.98.58 3.82 1.57 5.38L2.5 22l4.75-1.04A9.96 9.96 0 0 0 12.03 22C17.56 22 22 17.51 22 12S17.56 2 12.03 2zm5.82 14.12c-.24.69-1.42 1.32-1.95 1.4-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.89-4.27-5.04-4.47-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.01.96.3.15.5.22.57.34.08.13.08.73-.17 1.42z"/></svg>
+                Join / Inquiries (WhatsApp): +94 70 381 9697
+              </span>
+              <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Chat on WhatsApp</a>
+            </div>
           </div>
         </section>
 
@@ -283,7 +493,7 @@
         <section class="page-section" id="page-lessons">
           <div class="page-header-row">
             <h1 class="page-heading">Recorded Lessons &amp; Tutes Library</h1>
-            <span class="badge badge-blue" id="lessons-count-badge">6 Lessons Available</span>
+            <span class="badge badge-blue" id="lessons-count-badge">4 Lessons Available</span>
           </div>
 
           <div class="filter-bar">
@@ -366,8 +576,7 @@
                 <div class="id-details-list">
                   <div>• <strong>STUDENT ID:</strong> NS-2024-8902</div>
                   <div>• <strong>Name:</strong> <span id="id-card-name">Sandun Perera</span></div>
-                  <div>• <strong>Grade:</strong> <span id="id-card-grade">Grade 11</span></div>
-                  <div>• <strong>Status:</strong> <span class="status-active-text">Active</span></div>
+                  <div>• <strong>Grade:</strong> <span id="id-card-grade">Grade 11</span> • <span class="status-active-text">Active</span></div>
                 </div>
               </div>
               <div class="id-card-footer">
@@ -412,6 +621,9 @@
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue-600)" stroke-width="2" style="margin:0 auto;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <div class="upload-zone-title">Upload Payment Slip</div>
                 <div class="upload-zone-sub">Drag &amp; drop or click to select receipt (JPG, PNG, PDF)</div>
+                <a href="https://wa.me/94703819697?text=Hi%20Namal%20Sir,%20sending%20my%20monthly%20class%20fee%20payment%20slip%20(NS-2024-8902)" target="_blank" rel="noopener noreferrer" class="upload-wa-note" onclick="event.stopPropagation();">
+                  Or send slip via WhatsApp: +94 70 381 9697 ↗
+                </a>
               </div>
 
               <button class="btn btn-primary pay-online-btn" id="pay-online-btn">
@@ -514,7 +726,7 @@
               <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);text-align:left;font-size:0.8rem;color:var(--text-secondary);display:grid;gap:6px;">
                 <div><strong>Enrolled Mode:</strong> Online Zoom + Gampaha</div>
                 <div><strong>Medium:</strong> Sinhala / English</div>
-                <div><strong>Joined:</strong> January 2024</div>
+                <div><strong>WhatsApp Desk:</strong> +94 70 381 9697</div>
               </div>
             </div>
 
