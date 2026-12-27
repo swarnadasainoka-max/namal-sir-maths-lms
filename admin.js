@@ -1,41 +1,30 @@
 /* ==========================================================================
-   NAMAL SIR | ADMIN CONTROL PANEL — Exclusive Instructor Controller
+   NAMAL SIR | ADMIN CONTROL PANEL — Real-Data Instructor Controller
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const ADMIN_STORAGE_KEY = 'namal_sir_admin_data_v1';
-  const ADMIN_SESSION_KEY = 'namal_sir_admin_authed';
+  const ADMIN_STORAGE_KEY = 'namal_sir_admin_data_v2';
+  const ADMIN_SESSION_KEY = 'namal_sir_admin_authed_v2';
 
+  // REAL DATA ONLY — Zero fake demo students or fake payment slips
   const DEFAULT_ADMIN_DATA = {
-    username: 'namalsir',
-    pin: 'namal2026',
+    username: 'namal',
+    pin: 'namal2027',
     liveClass: {
       title: 'Grade 11 - Quadratic Equations (වර්ගජ සමීකරණ)',
       url: 'https://zoom.us/j/84290353445',
-      passcode: 'NAMAL11',
+      passcode: 'NAMAL2027',
     },
     bankDetails: {
-      bank: 'Bank of Ceylon (BOC) — Gampaha',
+      bank: 'Bank of Ceylon (BOC) — Kotiyakumbura / Kegalle',
       accountNo: '0003000602023',
-      accountName: 'Namal Sir Maths Academy',
+      accountName: 'Dhanushka Namal — Maths Classes',
       fee: 'Rs. 3,500',
     },
-    students: [
-      { id: 'NS-2024-8902', name: 'Sandun Perera', grade: 'Grade 11 - O/L', center: 'Gampaha Center', phone: '+94 77 458 2190', attendance: '12/12 (96%)', status: 'Active' },
-      { id: 'NS-2024-8905', name: 'Kavindi Silva', grade: 'Grade 11 - O/L', center: 'Colombo Center', phone: '+94 71 845 3312', attendance: '11/12 (92%)', status: 'Active' },
-      { id: 'NS-2024-8911', name: 'Tharindu Jayasinghe', grade: 'Grade 10', center: 'Kurunegala Center', phone: '+94 76 520 9184', attendance: '12/12 (100%)', status: 'Active' },
-      { id: 'NS-2024-8918', name: 'Nethmi Fernando', grade: 'Grade 11 - O/L', center: 'Online Only (Zoom)', phone: '+94 70 291 4401', attendance: '10/12 (83%)', status: 'Active' },
-      { id: 'NS-2024-8924', name: 'Dinuka Bandara', grade: 'Grade 9', center: 'Gampaha Center', phone: '+94 77 912 6053', attendance: '11/12 (92%)', status: 'Active' },
-      { id: 'NS-2024-8930', name: 'Amaya Wickramasinghe', grade: 'Grade 6-8', center: 'Online Only (Zoom)', phone: '+94 71 603 7782', attendance: '12/12 (100%)', status: 'Active' },
-    ],
-    extraSlips: [
-      { id: 'slip-1', studentId: 'NS-2024-8905', studentName: 'Kavindi Silva', phone: '94718453312', month: 'March 2026', amount: 'Rs. 3,500', method: 'BOC Slip Upload', status: 'Pending Verification' },
-      { id: 'slip-2', studentId: 'NS-2024-8911', studentName: 'Tharindu Jayasinghe', phone: '94765209184', month: 'March 2026', amount: 'Rs. 3,500', method: 'WhatsApp Slip', status: 'Pending Verification' },
-      { id: 'slip-3', studentId: 'NS-2024-8918', studentName: 'Nethmi Fernando', phone: '94702914401', month: 'March 2026', amount: 'Rs. 3,500', method: 'LankaQR', status: 'Verified' },
-      { id: 'slip-4', studentId: 'NS-2024-8924', studentName: 'Dinuka Bandara', phone: '94779126053', month: 'February 2026', amount: 'Rs. 3,000', method: 'Bank Transfer', status: 'Verified' },
-    ],
+    students: [],
+    extraSlips: [],
   };
 
   function loadAdminData() {
@@ -61,7 +50,7 @@
     try {
       localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminData));
     } catch {
-      // ignore storage errors
+      // ignore storage quota errors
     }
   }
 
@@ -93,13 +82,14 @@
   }
 
   const ADMIN_PAGE_TITLES = {
-    overview: 'Admin Overview',
-    students: 'Students & QR Attendance',
-    payments: 'Fee Slips Verification & Revenue',
-    schedule: 'Live Zoom & Weekly Timetable',
+    overview: 'Admin Overview (Real Data)',
+    students: 'Registered Students & QR Attendance',
+    payments: 'Fee Slips Verification & Bank Settings',
+    schedule: 'Timetable, Timetable PDF & Zoom Links',
     lessons: 'Recorded Video Lessons Manager',
-    tutes: 'Tutes & Past Papers Manager',
-    settings: 'Exam Marks, Notices & Admin PIN',
+    tutes: 'PDF Tutes, Quiz Papers & Past Papers',
+    quizzes: 'Interactive Maths Quiz Builder',
+    settings: 'Exam Marks, Notices & Login Security',
   };
 
   function switchAdminSection(secId) {
@@ -114,7 +104,36 @@
     document.body.classList.remove('admin-mobile-open');
   }
 
-  /* ---------- Merge Student LMS Slips with Admin Slip Queue ---------- */
+  /* ---------- Real Student Registration Sync ---------- */
+  function registerOrUpdateRealStudent(studentObj) {
+    if (!studentObj || !studentObj.id || !studentObj.name) return;
+    const existing = adminData.students.find((s) => s.id === studentObj.id);
+    if (existing) {
+      existing.name = studentObj.name;
+      existing.grade = studentObj.grade;
+      existing.center = studentObj.center || existing.center;
+      existing.phone = studentObj.phone || existing.phone;
+      existing.school = studentObj.school || existing.school;
+    } else {
+      adminData.students.unshift({
+        id: studentObj.id,
+        name: studentObj.name,
+        grade: studentObj.grade || 'Grade 11 - O/L',
+        center: studentObj.center || 'නැණස — කොටියාකුඹුර (Physical)',
+        school: studentObj.school || '—',
+        phone: studentObj.phone || '—',
+        attendanceCount: 0,
+        status: 'Active',
+      });
+    }
+    saveAdminData();
+    if (isAuthed()) {
+      renderAdminKpisAndOverview();
+      renderAdminStudents();
+    }
+  }
+
+  /* ---------- Merge Real Student LMS Slips ---------- */
   function getCombinedSlips() {
     const lms = window.NamalLMS;
     const studentState = lms.getState();
@@ -122,9 +141,9 @@
       id: `lms-receipt-${idx}`,
       isLmsReceipt: true,
       lmsIndex: idx,
-      studentId: studentState.student.id,
-      studentName: studentState.student.name,
-      phone: studentState.student.phone.replace(/\D/g, '') || '94703819697',
+      studentId: studentState.student.id || 'Student',
+      studentName: studentState.student.name || 'Registered Student',
+      phone: (studentState.student.phone || '').replace(/\D/g, '') || '94703819697',
       month: r.month,
       amount: r.amount,
       method: r.method,
@@ -153,16 +172,15 @@
     document.getElementById('admin-nav-pending-count').textContent = String(pendingSlips.length);
     document.getElementById('kpi-verified-rev').textContent = `Rs. ${verifiedTotal.toLocaleString()}`;
     document.getElementById('kpi-content-count').textContent = String(lms.LESSONS.length + lms.TUTES.length);
+    document.getElementById('admin-nav-quiz-count').textContent = String(lms.QUIZ_QUESTIONS.length);
 
-    // Fill quick live class form
     document.getElementById('adm-live-title').value = adminData.liveClass.title;
     document.getElementById('adm-live-url').value = adminData.liveClass.url;
     document.getElementById('adm-live-pass').value = adminData.liveClass.passcode;
 
-    // Pending quick cards
     const pendingWrap = document.getElementById('admin-overview-pending-list');
     if (!pendingSlips.length) {
-      pendingWrap.innerHTML = `<div style="padding:18px;border-radius:12px;background:var(--emerald-100);color:var(--emerald-600);font-size:0.84rem;font-weight:700;">✓ All student payment slips are verified!</div>`;
+      pendingWrap.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-light);color:var(--text-secondary);font-size:0.83rem;font-weight:600;">No pending payment slips right now. Real slips uploaded by students will appear here automatically.</div>`;
     } else {
       pendingWrap.innerHTML = pendingSlips
         .slice(0, 4)
@@ -193,12 +211,20 @@
         !q ||
         st.name.toLowerCase().includes(q) ||
         st.id.toLowerCase().includes(q) ||
-        st.center.toLowerCase().includes(q);
-      const matchG = g === 'all' || st.grade === g;
+        (st.center || '').toLowerCase().includes(q);
+      const matchG =
+        g === 'all' ||
+        st.grade === g ||
+        (g === 'Grade 6-8' && ['Grade 6', 'Grade 7', 'Grade 8', 'Grade 6-8'].includes(st.grade));
       return matchQ && matchG;
     });
 
     const tbody = document.getElementById('admin-students-tbody');
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">No registered students yet. Students appear here automatically as soon as they create their profile or when Sir clicks "+ Register New Student".</td></tr>`;
+      return;
+    }
+
     tbody.innerHTML = list
       .map(
         (st) => `
@@ -209,7 +235,7 @@
           <div style="font-size:0.74rem;color:var(--text-muted);">${st.center} • ${st.phone}</div>
         </td>
         <td><span class="badge badge-blue">${st.grade}</span></td>
-        <td style="font-weight:700;color:var(--emerald-600);">${st.attendance}</td>
+        <td style="font-weight:700;color:var(--emerald-600);">${st.attendanceCount || 0} Days</td>
         <td><span class="badge ${st.status === 'Active' ? 'badge-success' : 'badge-amber'}">${st.status}</span></td>
         <td>
           <div class="action-btn-group">
@@ -244,22 +270,29 @@
     const lms = window.NamalLMS;
 
     if (!stu) {
-      lms.showToast(`Student ID "${cleanId}" not found.`);
+      lms.showToast(`Student ID "${cleanId}" not found in real directory.`);
       return;
     }
 
     const today = new Date().toISOString().slice(0, 10);
     const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    lms.ATTENDANCE_LOG.unshift({
+    const entry = {
+      studentId: stu.id,
       date: today,
       session: `${stu.grade} — ${stu.name}`,
       mode,
       time: nowTime,
       status: 'Present',
-    });
-    stu.attendance = '13/13 (100%)';
+    };
+    lms.ATTENDANCE_LOG.unshift(entry);
+    const st = lms.getState();
+    st.attendanceLog = [...lms.ATTENDANCE_LOG];
+    lms.saveState();
+
+    stu.attendanceCount = (stu.attendanceCount || 0) + 1;
     saveAdminData();
     renderAdminStudents();
+    lms.refreshAll();
     lms.showToast(`QR Checked-in: ${stu.name} (${stu.id}) at ${mode}`, 'success');
   }
 
@@ -296,39 +329,42 @@
     });
 
     const tbody = document.getElementById('admin-payments-tbody');
-    tbody.innerHTML = filtered
-      .map((s) => {
-        const badgeCls = s.status === 'Verified' || s.status === 'Paid' ? 'badge-success' : s.status === 'Rejected' ? 'badge-amber' : 'badge-blue';
-        return `
-        <tr>
-          <td>
-            <div style="font-weight:800;color:var(--navy-900);">${s.studentName}</div>
-            <div style="font-size:0.73rem;color:var(--text-muted);">${s.studentId}</div>
-          </td>
-          <td>
-            <div style="font-weight:700;">${s.month} • ${s.amount}</div>
-            <div style="font-size:0.73rem;color:var(--text-muted);">${s.method}</div>
-          </td>
-          <td><span class="badge ${badgeCls}">${s.status}</span></td>
-          <td>
-            <div class="action-btn-group">
-              ${s.status !== 'Verified' ? `<button class="btn btn-success-soft btn-sm approve-slip" data-sid="${s.id}">Approve ✓</button>` : ''}
-              ${s.status === 'Pending Verification' ? `<button class="btn btn-danger-soft btn-sm reject-slip" data-sid="${s.id}">Reject</button>` : ''}
-              <a href="https://wa.me/${s.phone}?text=Hi%20${encodeURIComponent(s.studentName)},%20your%20${encodeURIComponent(s.month)}%20Maths%20class%20fee%20status:%20${encodeURIComponent(s.status)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WA</a>
-            </div>
-          </td>
-        </tr>`;
-      })
-      .join('');
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:22px;">No real payment slips submitted yet. Slips uploaded by students on Payments &amp; Fees appear here automatically.</td></tr>`;
+    } else {
+      tbody.innerHTML = filtered
+        .map((s) => {
+          const badgeCls = s.status === 'Verified' || s.status === 'Paid' ? 'badge-success' : s.status === 'Rejected' ? 'badge-amber' : 'badge-blue';
+          return `
+          <tr>
+            <td>
+              <div style="font-weight:800;color:var(--navy-900);">${s.studentName}</div>
+              <div style="font-size:0.73rem;color:var(--text-muted);">${s.studentId}</div>
+            </td>
+            <td>
+              <div style="font-weight:700;">${s.month} • ${s.amount}</div>
+              <div style="font-size:0.73rem;color:var(--text-muted);">${s.method}</div>
+            </td>
+            <td><span class="badge ${badgeCls}">${s.status}</span></td>
+            <td>
+              <div class="action-btn-group">
+                ${s.status !== 'Verified' ? `<button class="btn btn-success-soft btn-sm approve-slip" data-sid="${s.id}">Approve ✓</button>` : ''}
+                ${s.status === 'Pending Verification' ? `<button class="btn btn-danger-soft btn-sm reject-slip" data-sid="${s.id}">Reject</button>` : ''}
+                <a href="https://wa.me/${s.phone}?text=Hi%20${encodeURIComponent(s.studentName)},%20your%20${encodeURIComponent(s.month)}%20Maths%20class%20fee%20status:%20${encodeURIComponent(s.status)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WA</a>
+              </div>
+            </td>
+          </tr>`;
+        })
+        .join('');
 
-    tbody.querySelectorAll('.approve-slip').forEach((btn) => {
-      btn.addEventListener('click', () => updateSlipStatus(btn.dataset.sid, 'Verified'));
-    });
-    tbody.querySelectorAll('.reject-slip').forEach((btn) => {
-      btn.addEventListener('click', () => updateSlipStatus(btn.dataset.sid, 'Rejected'));
-    });
+      tbody.querySelectorAll('.approve-slip').forEach((btn) => {
+        btn.addEventListener('click', () => updateSlipStatus(btn.dataset.sid, 'Verified'));
+      });
+      tbody.querySelectorAll('.reject-slip').forEach((btn) => {
+        btn.addEventListener('click', () => updateSlipStatus(btn.dataset.sid, 'Rejected'));
+      });
+    }
 
-    // Bank form values
     document.getElementById('adm-bank-name').value = adminData.bankDetails.bank;
     document.getElementById('adm-bank-acc').value = adminData.bankDetails.accountNo;
     document.getElementById('adm-bank-holder').value = adminData.bankDetails.accountName;
@@ -346,7 +382,10 @@
           <div style="font-size:0.74rem;color:var(--text-muted);">${slot.time}</div>
         </td>
         <td style="font-weight:700;">${slot.title}</td>
-        <td><span class="badge ${slot.mode === 'online' ? 'badge-blue' : 'badge-amber'}">${slot.location}</span></td>
+        <td>
+          <span class="badge ${slot.mode === 'online' ? 'badge-blue' : 'badge-amber'}">${slot.location}</span>
+          ${slot.zoomUrl ? `<div style="font-size:0.72rem;color:var(--blue-700);margin-top:3px;">Zoom: ${slot.zoomUrl}</div>` : ''}
+        </td>
         <td><button class="btn btn-danger-soft btn-sm del-slot-btn" data-id="${slot.id}">Delete</button></td>
       </tr>`
     ).join('');
@@ -363,6 +402,48 @@
           renderAdminSchedule();
           lms.showToast('Timetable slot removed');
         }
+      });
+    });
+
+    // Timetable PDF status
+    const pdfStatus = document.getElementById('admin-timetable-pdf-status');
+    const st = lms.getState();
+    pdfStatus.textContent = st.timetablePdf?.name
+      ? `✓ Active Uploaded Timetable PDF: ${st.timetablePdf.name}`
+      : 'Default auto-generated PDF active (or upload your own PDF above).';
+
+    // Centers / Batch Zoom Links editor
+    const centersWrap = document.getElementById('admin-centers-zoom-list');
+    centersWrap.innerHTML = lms.CENTERS.map(
+      (c, i) => `
+      <div style="padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-light);display:grid;gap:8px;">
+        <div style="font-size:0.86rem;font-weight:800;color:var(--navy-900);">${c.name}</div>
+        <div class="form-field">
+          <label>Zoom Meeting URL</label>
+          <input type="url" class="text-input center-zoom-url-inp" data-idx="${i}" value="${c.zoomUrl}" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-end;">
+          <div class="form-field" style="flex:1;">
+            <label>Passcode</label>
+            <input type="text" class="text-input center-zoom-pass-inp" data-idx="${i}" value="${c.passcode}" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm save-center-zoom-btn" data-idx="${i}">Save Zoom</button>
+        </div>
+      </div>`
+    ).join('');
+
+    centersWrap.querySelectorAll('.save-center-zoom-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const urlInp = centersWrap.querySelector(`.center-zoom-url-inp[data-idx="${idx}"]`);
+        const passInp = centersWrap.querySelector(`.center-zoom-pass-inp[data-idx="${idx}"]`);
+        lms.CENTERS[idx].zoomUrl = urlInp.value.trim();
+        lms.CENTERS[idx].passcode = passInp.value.trim();
+        const s = lms.getState();
+        s.customCenters = [...lms.CENTERS];
+        lms.saveState();
+        lms.refreshAll();
+        lms.showToast(`Updated Zoom link for ${lms.CENTERS[idx].name}`, 'success');
       });
     });
   }
@@ -408,7 +489,10 @@
     tbody.innerHTML = lms.TUTES.map(
       (t) => `
       <tr>
-        <td style="font-weight:700;color:var(--navy-900);">${t.name}</td>
+        <td>
+          <div style="font-weight:700;color:var(--navy-900);">${t.name}</div>
+          ${t.pdfDataUrl ? `<span style="font-size:0.7rem;font-weight:700;color:var(--emerald-600);">✓ Uploaded Real PDF File</span>` : ''}
+        </td>
         <td><span class="badge badge-blue">${t.category.toUpperCase()}</span></td>
         <td>${t.grade}</td>
         <td><button class="btn btn-danger-soft btn-sm del-tute-btn" data-id="${t.id}">Delete</button></td>
@@ -426,8 +510,57 @@
           lms.refreshAll();
           renderAdminTutes();
           renderAdminKpisAndOverview();
-          lms.showToast('Study material removed');
+          lms.showToast('PDF material removed');
         }
+      });
+    });
+  }
+
+  function renderAdminQuizzes() {
+    const lms = window.NamalLMS;
+    const listEl = document.getElementById('admin-quiz-list');
+    document.getElementById('admin-quiz-total-badge').textContent = `${lms.QUIZ_QUESTIONS.length} Active Questions`;
+    document.getElementById('admin-nav-quiz-count').textContent = String(lms.QUIZ_QUESTIONS.length);
+
+    if (!lms.QUIZ_QUESTIONS.length) {
+      listEl.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.84rem;">No quiz questions yet. Add your first MCQ question on the right.</div>`;
+      return;
+    }
+
+    const letters = ['A', 'B', 'C', 'D'];
+    listEl.innerHTML = lms.QUIZ_QUESTIONS.map(
+      (q, i) => `
+      <div style="padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-light);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div style="font-size:0.88rem;font-weight:800;color:var(--navy-900);">${q.text}</div>
+          <button type="button" class="btn btn-danger-soft btn-sm del-quiz-btn" data-idx="${i}">Delete</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:0.78rem;">
+          ${q.options
+            .map(
+              (o, oi) => `
+            <div style="padding:5px 8px;border-radius:6px;background:${oi === q.correct ? 'var(--emerald-100)' : '#fff'};color:${oi === q.correct ? 'var(--emerald-600)' : 'var(--text-secondary)'};font-weight:${oi === q.correct ? '800' : '600'};border:1px solid var(--border-light);">
+              ${letters[oi]}. ${o} ${oi === q.correct ? '✓' : ''}
+            </div>`
+            )
+            .join('')}
+        </div>
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">Explanation: ${q.explanation}</div>
+      </div>`
+    ).join('');
+
+    listEl.querySelectorAll('.del-quiz-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        lms.QUIZ_QUESTIONS.splice(idx, 1);
+        const s = lms.getState();
+        s.customQuizQuestions = [...lms.QUIZ_QUESTIONS];
+        s.quizAnswers = {};
+        s.quizSubmitted = false;
+        lms.saveState();
+        lms.refreshAll();
+        renderAdminQuizzes();
+        lms.showToast('Quiz question deleted');
       });
     });
   }
@@ -439,7 +572,18 @@
     renderAdminSchedule();
     renderAdminLessons();
     renderAdminTutes();
+    renderAdminQuizzes();
     document.getElementById('pin-username').value = adminData.username;
+  }
+
+  /* ---------- File Reader Helper for Real PDFs ---------- */
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   /* ---------- Event Wiring ---------- */
@@ -447,8 +591,18 @@
     const lms = window.NamalLMS;
     if (!lms) return;
 
-    // Push saved admin liveClass & bankDetails to student state on startup
+    // Sync any already-created real student into Admin directory
     const st = lms.getState();
+    if (st.profileCreated && st.student?.id) {
+      registerOrUpdateRealStudent(st.student);
+    }
+
+    // Listen for brand-new student profile registrations
+    window.addEventListener('namal-student-registered', (ev) => {
+      registerOrUpdateRealStudent(ev.detail);
+    });
+
+    // Push saved admin liveClass & bankDetails to student state on startup
     st.liveClass = { ...adminData.liveClass };
     st.bankDetails = { ...adminData.bankDetails };
     lms.refreshAll();
@@ -463,7 +617,7 @@
       lms.showLandingView();
     });
 
-    // Login Submit
+    // Login Submit (Username: namal | Password: namal2027 — or updated Gmail/Password)
     document.getElementById('admin-login-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const u = document.getElementById('admin-user-input').value.trim().toLowerCase();
@@ -526,7 +680,7 @@
       s.liveClass = { ...adminData.liveClass };
       lms.saveState();
       lms.refreshAll();
-      lms.showToast("Today's Live Class banner updated on Student LMS!", 'success');
+      lms.showToast("Today's Live Class banner & Zoom link synced!", 'success');
     });
 
     // Students QR Check-in & Filters
@@ -540,7 +694,7 @@
 
     // Add New Student Modal
     document.getElementById('admin-add-student-btn').addEventListener('click', () => {
-      const nextNum = 8931 + adminData.students.length;
+      const rand = Math.floor(1000 + Math.random() * 9000);
       lms.openModal(
         'Register New Student (Sir Admin)',
         `
@@ -548,51 +702,49 @@
           <div class="form-grid">
             <div class="form-field">
               <label>Student Full Name</label>
-              <input type="text" id="new-stu-name" class="text-input" placeholder="e.g. Kasun Perera" required />
+              <input type="text" id="new-stu-name" class="text-input" placeholder="e.g. Kavindu Bandara" required />
             </div>
             <div class="form-field">
-              <label>Auto Student ID</label>
-              <input type="text" id="new-stu-id" class="text-input" value="NS-2026-${nextNum}" required />
+              <label>Student ID</label>
+              <input type="text" id="new-stu-id" class="text-input" value="NS-2027-${rand}" required />
             </div>
             <div class="form-field">
               <label>Grade</label>
               <select id="new-stu-grade" class="select-input">
-                <option>Grade 11 - O/L</option><option>Grade 10</option><option>Grade 9</option><option>Grade 6-8</option>
+                <option>Grade 11 - O/L</option><option>Grade 10</option><option>Grade 9</option>
+                <option>Grade 8</option><option>Grade 7</option><option>Grade 6</option>
               </select>
             </div>
             <div class="form-field">
               <label>Center / Mode</label>
               <select id="new-stu-center" class="select-input">
-                <option>Gampaha Center</option><option>Colombo Center</option><option>Kurunegala Center</option><option>Online Only (Zoom)</option>
+                <option>නැණස — කොටියාකුඹුර (Physical)</option>
+                <option>නැණස — කොටියාකුඹුර + Online Zoom</option>
+                <option>Online Only (Zoom)</option>
               </select>
             </div>
           </div>
           <div class="form-field">
             <label>WhatsApp / Phone Number</label>
-            <input type="tel" id="new-stu-phone" class="text-input" placeholder="+94 7X XXX XXXX" required />
+            <input type="tel" id="new-stu-phone" class="text-input" placeholder="07X XXX XXXX" required />
           </div>
           <div style="display:flex;justify-content:flex-end;gap:10px;">
-            <button type="submit" class="btn btn-primary">Add Student to Batch</button>
+            <button type="submit" class="btn btn-primary">Add Student to Real Directory</button>
           </div>
         </form>
         `
       );
       document.getElementById('adm-new-stu-form').addEventListener('submit', (ev) => {
         ev.preventDefault();
-        adminData.students.unshift({
+        registerOrUpdateRealStudent({
           id: document.getElementById('new-stu-id').value.trim(),
           name: document.getElementById('new-stu-name').value.trim(),
           grade: document.getElementById('new-stu-grade').value,
           center: document.getElementById('new-stu-center').value,
           phone: document.getElementById('new-stu-phone').value.trim(),
-          attendance: '1/1 (100%)',
-          status: 'Active',
         });
-        saveAdminData();
-        renderAdminStudents();
-        renderAdminKpisAndOverview();
         lms.closeModal();
-        lms.showToast('New student registered!', 'success');
+        lms.showToast('New student registered in real directory!', 'success');
       });
     });
 
@@ -621,7 +773,7 @@
       lms.showToast('Bank details updated across Student Portal!', 'success');
     });
 
-    // Add Timetable Slot
+    // Add Timetable Slot with Zoom Link
     document.getElementById('admin-add-slot-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const mode = document.getElementById('slot-mode').value;
@@ -633,8 +785,10 @@
         gradeGroup: document.getElementById('slot-grade-group').value,
         gradeLabel: document.getElementById('slot-grade-group').selectedOptions[0].text,
         mode,
-        centerId: mode === 'online' ? 'zoom-main' : 'gampaha',
+        centerId: mode === 'online' ? 'zoom-main' : 'nanasa',
         location: document.getElementById('slot-loc').value.trim(),
+        zoomUrl: document.getElementById('slot-zoom-url').value.trim() || undefined,
+        passcode: document.getElementById('slot-zoom-pass').value.trim() || undefined,
       };
       lms.TIMETABLE.push(newSlot);
       const s = lms.getState();
@@ -643,7 +797,36 @@
       lms.refreshAll();
       renderAdminSchedule();
       e.target.reset();
-      lms.showToast('New class added to Student Timetable!', 'success');
+      lms.showToast('New class & Zoom link synced to Student Timetable!', 'success');
+    });
+
+    // Upload Printable Timetable PDF
+    document.getElementById('admin-save-timetable-pdf-btn').addEventListener('click', async () => {
+      const fileInp = document.getElementById('admin-timetable-pdf-file');
+      const file = fileInp.files?.[0];
+      if (!file) {
+        lms.showToast('Please select a PDF file first.');
+        return;
+      }
+      if (file.size > 2.2 * 1024 * 1024) {
+        lms.showToast('PDF file is over 2MB. Please compress it under 2MB.');
+        return;
+      }
+      const dataUrl = await readFileAsDataUrl(file);
+      const s = lms.getState();
+      s.timetablePdf = { name: file.name, dataUrl };
+      lms.saveState();
+      renderAdminSchedule();
+      fileInp.value = '';
+      lms.showToast(`Timetable PDF "${file.name}" saved for all students!`, 'success');
+    });
+
+    // Auto-fill Tute PDF filename when Sir picks a file
+    document.getElementById('tute-file-input').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f && !document.getElementById('tute-name').value.trim()) {
+        document.getElementById('tute-name').value = f.name;
+      }
     });
 
     // Add Recorded Video Lesson
@@ -675,19 +858,35 @@
       lms.showToast('Video lesson published to Student LMS!', 'success');
     });
 
-    // Add Tute / Paper
-    document.getElementById('admin-add-tute-form').addEventListener('submit', (e) => {
+    // Add PDF Tute / Quiz Paper / Past Paper (supports REAL PDF attachment)
+    document.getElementById('admin-add-tute-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       let name = document.getElementById('tute-name').value.trim();
       if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
+
+      const fileInp = document.getElementById('tute-file-input');
+      const file = fileInp.files?.[0];
+      let pdfDataUrl = null;
+      let sizeLabel = 'PDF Document';
+
+      if (file) {
+        if (file.size > 2.2 * 1024 * 1024) {
+          lms.showToast('Attached PDF exceeds 2MB. Please use a PDF under 2MB.');
+          return;
+        }
+        pdfDataUrl = await readFileAsDataUrl(file);
+        sizeLabel = `${(file.size / 1024).toFixed(0)} KB`;
+      }
+
       const newTute = {
         id: `tute-${Date.now()}`,
         name,
         category: document.getElementById('tute-cat').value,
         grade: document.getElementById('tute-grade').value,
-        size: '2.1 MB',
-        pages: '16 Pages',
+        size: sizeLabel,
+        pages: file ? 'Uploaded PDF' : '16 Pages',
         summary: document.getElementById('tute-summary').value.trim(),
+        pdfDataUrl,
       };
       lms.TUTES.unshift(newTute);
       const s = lms.getState();
@@ -697,7 +896,36 @@
       renderAdminTutes();
       renderAdminKpisAndOverview();
       e.target.reset();
-      lms.showToast('Study material published to Tutes & Papers!', 'success');
+      lms.showToast(`Published "${name}" to Student Tutes & Papers!`, 'success');
+    });
+
+    // Add Interactive Quiz Question (MCQ)
+    document.getElementById('admin-add-quiz-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const num = lms.QUIZ_QUESTIONS.length + 1;
+      const rawQ = document.getElementById('qz-text').value.trim();
+      const qObj = {
+        id: `q-${Date.now()}`,
+        text: /^\d+\./.test(rawQ) ? rawQ : `${num}. ${rawQ}`,
+        options: [
+          document.getElementById('qz-opt0').value.trim(),
+          document.getElementById('qz-opt1').value.trim(),
+          document.getElementById('qz-opt2').value.trim(),
+          document.getElementById('qz-opt3').value.trim(),
+        ],
+        correct: Number(document.getElementById('qz-correct').value),
+        explanation: document.getElementById('qz-exp').value.trim(),
+      };
+      lms.QUIZ_QUESTIONS.push(qObj);
+      const s = lms.getState();
+      s.customQuizQuestions = [...lms.QUIZ_QUESTIONS];
+      s.quizAnswers = {};
+      s.quizSubmitted = false;
+      lms.saveState();
+      lms.refreshAll();
+      renderAdminQuizzes();
+      e.target.reset();
+      lms.showToast('New Quiz question added to Student Quiz & Marks!', 'success');
     });
 
     // Broadcast Announcement
@@ -731,14 +959,14 @@
       lms.showToast('Exam score published & Progress Chart updated!', 'success');
     });
 
-    // Update Admin PIN
+    // Update Admin Username / Gmail & Password
     document.getElementById('admin-pin-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      adminData.username = document.getElementById('pin-username').value.trim() || 'namalsir';
+      adminData.username = document.getElementById('pin-username').value.trim() || 'namal';
       adminData.pin = document.getElementById('pin-new').value.trim();
       saveAdminData();
       document.getElementById('pin-new').value = '';
-      lms.showToast('Sir Admin credentials updated securely!', 'success');
+      lms.showToast('Sir Admin login credentials updated!', 'success');
     });
 
     // Direct #admin route handling
@@ -751,7 +979,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Wait one microtask after app.js DOMContentLoaded initializes window.NamalLMS
     setTimeout(initAdmin, 0);
   });
 })();

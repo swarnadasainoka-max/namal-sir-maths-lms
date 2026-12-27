@@ -5,172 +5,101 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'namal_sir_lms_state_v1';
+  const STORAGE_KEY = 'namal_sir_lms_state_v2';
 
-  /* ---------- Static Academic Data ---------- */
+  /* ---------- Real 2027 Physical & Online Academic Data ---------- */
   const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
   const TIMETABLE = [
     {
-      id: 'mon-g9',
-      day: 'Monday',
-      time: '4:00 PM - 6:00 PM',
-      title: 'Grade 9 Theory',
-      gradeGroup: '9-10',
-      gradeLabel: 'Grade 9',
-      mode: 'online',
-      centerId: 'zoom-main',
-      location: 'Zoom Online',
-    },
-    {
-      id: 'mon-g6',
-      day: 'Monday',
-      time: '6:30 PM - 8:00 PM',
-      title: 'Grade 6 Theory',
-      gradeGroup: '6-8',
-      gradeLabel: 'Grade 6',
-      mode: 'online',
-      centerId: 'zoom-junior',
-      location: 'Zoom Online',
-    },
-    {
-      id: 'tue-g11',
-      day: 'Tuesday',
-      time: '4:00 PM - 6:30 PM',
-      title: 'Grade 11 Revision',
-      gradeGroup: '11',
-      gradeLabel: 'Grade 11 (O/L)',
-      mode: 'physical',
-      centerId: 'gampaha',
-      location: 'Gampaha Center - Physical',
-    },
-    {
-      id: 'wed-g11',
-      day: 'Wednesday',
-      time: '3:30 PM - 6:00 PM',
-      title: 'Grade 11 Revision',
-      gradeGroup: '11',
-      gradeLabel: 'Grade 11 (O/L)',
-      mode: 'physical',
-      centerId: 'gampaha',
-      location: 'Gampaha Center - Physical',
-    },
-    {
-      id: 'wed-g8',
-      day: 'Wednesday',
-      time: '6:30 PM - 8:00 PM',
-      title: 'Grade 8 Theory',
+      id: 'sat-g8',
+      day: 'Saturday',
+      time: '7:30 AM - 9:30 AM',
+      title: '8 ශ්‍රේණිය (Grade 8)',
       gradeGroup: '6-8',
       gradeLabel: 'Grade 8',
-      mode: 'online',
-      centerId: 'zoom-junior',
-      location: 'Zoom Online',
+      mode: 'physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
     },
     {
-      id: 'thu-g7',
-      day: 'Thursday',
-      time: '4:30 PM - 6:00 PM',
-      title: 'Grade 7 Theory',
+      id: 'sat-g6',
+      day: 'Saturday',
+      time: '9:30 AM - 11:30 AM',
+      title: '6 ශ්‍රේණිය (Grade 6)',
+      gradeGroup: '6-8',
+      gradeLabel: 'Grade 6',
+      mode: 'physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
+    },
+    {
+      id: 'sat-g7',
+      day: 'Saturday',
+      time: '11:30 AM - 1:30 PM',
+      title: '7 ශ්‍රේණිය (Grade 7)',
       gradeGroup: '6-8',
       gradeLabel: 'Grade 7',
-      mode: 'online',
-      centerId: 'zoom-junior',
-      location: 'Zoom Online',
+      mode: 'physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
     },
     {
-      id: 'fri-g11',
-      day: 'Friday',
-      time: '4:00 PM - 6:00 PM',
-      title: 'Grade 11 O/L Paper Class',
-      gradeGroup: '11',
-      gradeLabel: 'Grade 11 (O/L)',
-      mode: 'online',
-      centerId: 'zoom-main',
-      location: 'Zoom Online',
-    },
-    {
-      id: 'sat-g11',
+      id: 'sat-g9',
       day: 'Saturday',
-      time: '8:00 AM - 11:00 AM',
-      title: 'Grade 11 Theory',
-      gradeGroup: '11',
-      gradeLabel: 'Grade 11 (O/L)',
-      mode: 'physical',
-      centerId: 'colombo',
-      location: 'Colombo Center - Physical',
-    },
-    {
-      id: 'sat-g10',
-      day: 'Saturday',
-      time: '1:30 PM - 4:00 PM',
-      title: 'Grade 10 Revision',
+      time: '1:30 PM - 5:30 PM',
+      title: '9 ශ්‍රේණිය (Grade 9)',
       gradeGroup: '9-10',
-      gradeLabel: 'Grade 10',
+      gradeLabel: 'Grade 9',
       mode: 'physical',
-      centerId: 'colombo',
-      location: 'Colombo Center - Physical',
-    },
-    {
-      id: 'sun-g10',
-      day: 'Sunday',
-      time: '8:00 AM - 10:30 AM',
-      title: 'Grade 10 Theory',
-      gradeGroup: '9-10',
-      gradeLabel: 'Grade 10',
-      mode: 'physical',
-      centerId: 'kurunegala',
-      location: 'Kurunegala Center - Physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
     },
     {
       id: 'sun-g11',
       day: 'Sunday',
-      time: '3:00 PM - 5:30 PM',
-      title: 'Grade 11 Speed Revision',
+      time: '7:30 AM - 12:30 PM',
+      title: '11 ශ්‍රේණිය (Grade 11 - O/L)',
       gradeGroup: '11',
       gradeLabel: 'Grade 11 (O/L)',
-      mode: 'online',
-      centerId: 'zoom-main',
-      location: 'Zoom Online',
+      mode: 'physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
+    },
+    {
+      id: 'sun-g10',
+      day: 'Sunday',
+      time: '1:00 PM - 5:30 PM',
+      title: '10 ශ්‍රේණිය (Grade 10)',
+      gradeGroup: '9-10',
+      gradeLabel: 'Grade 10',
+      mode: 'physical',
+      centerId: 'nanasa',
+      location: 'නැණස — කොටියාකුඹුර (Physical)',
     },
   ];
 
   const CENTERS = [
     {
-      id: 'gampaha',
-      name: 'Gampaha Center - Physical',
-      address: 'No. 42, Rotary Hall, Colombo Road, Gampaha',
+      id: 'nanasa',
+      name: 'නැණස අධ්‍යාපන ආයතනය — කොටියාකුඹුර (Physical)',
+      address: 'වායුසමනය කරන ලද සුවපහසු පන්ති කාමර (A/C Hall), කොටියාකුඹුර',
       zoomUrl: 'https://zoom.us/j/84290353445',
-      passcode: 'NAMAL11',
-      phone: '033-222-4810',
-    },
-    {
-      id: 'colombo',
-      name: 'Colombo Center - Physical',
-      address: 'Susipwan Higher Education Institute, High Level Rd, Nugegoda',
-      zoomUrl: 'https://zoom.us/j/84290353445',
-      passcode: 'NAMAL11',
-      phone: '011-281-5920',
-    },
-    {
-      id: 'kurunegala',
-      name: 'Kurunegala Center - Physical',
-      address: 'Sipwin Education Center, Bauddhaloka Mawatha, Kurunegala',
-      zoomUrl: 'https://zoom.us/j/86640931022',
-      passcode: 'MATHS10',
-      phone: '037-223-1904',
+      passcode: 'NAMAL2027',
+      phone: '070 381 9697',
     },
     {
       id: 'zoom-main',
-      name: 'Online Zoom Classroom (O/L & Grade 9-11)',
-      address: 'Live Interactive Whiteboard Stream + Instant Recording',
+      name: 'Online Zoom Classroom (Grade 9 - 11 O/L)',
+      address: 'Live Interactive Whiteboard Stream + Recorded Videos',
       zoomUrl: 'https://zoom.us/j/84290353445',
-      passcode: 'NAMAL11',
+      passcode: 'NAMAL2027',
       phone: '+94 70 381 9697 (WhatsApp Desk)',
     },
     {
       id: 'zoom-junior',
-      name: 'Online Zoom Classroom (Grade 6-8)',
-      address: 'Interactive Junior Maths Session + Weekly Tutes',
+      name: 'Online Zoom Classroom (Grade 6 - 8)',
+      address: 'Interactive Junior Maths Session + Weekly PDF Tutes',
       zoomUrl: 'https://zoom.us/j/81945022890',
       passcode: 'JUNIOR68',
       phone: '+94 70 381 9697 (WhatsApp Desk)',
@@ -356,41 +285,28 @@
     },
   ];
 
-  const ATTENDANCE_LOG = [
-    { date: '2026-03-24', session: 'Grade 11 O/L Paper Class', mode: 'Zoom Online', time: '04:01 PM', status: 'Present' },
-    { date: '2026-03-21', session: 'Grade 11 Theory', mode: 'Colombo Center (QR)', time: '07:54 AM', status: 'Present' },
-    { date: '2026-03-18', session: 'Grade 11 Revision', mode: 'Gampaha Center (QR)', time: '03:28 PM', status: 'Present' },
-    { date: '2026-03-14', session: 'Grade 11 O/L Paper Class', mode: 'Zoom Online', time: '03:59 PM', status: 'Present' },
-    { date: '2026-03-11', session: 'Grade 11 Revision', mode: 'Gampaha Center (QR)', time: '03:31 PM', status: 'Present' },
-    { date: '2026-03-07', session: 'Grade 11 Theory', mode: 'Colombo Center (QR)', time: '07:58 AM', status: 'Present' },
-  ];
+  const ATTENDANCE_LOG = [];
 
-  /* ---------- Persistent App State ---------- */
+  /* ---------- Persistent App State (Real Data Only) ---------- */
   const defaultState = {
+    profileCreated: false,
     student: {
-      name: 'Sandun Perera',
-      id: 'NS-2024-8902',
+      name: '',
+      id: '',
       grade: 'Grade 11 - O/L',
-      school: 'Bandaranayake College, Gampaha',
-      center: 'Gampaha Center',
-      phone: '+94 77 458 2190',
-      guardian: '+94 71 320 8841',
+      school: '',
+      center: 'නැණස — කොටියාකුඹුර (Physical)',
+      phone: '',
+      guardian: '',
     },
-    watchedLessons: ['les-04'],
+    watchedLessons: [],
     tasks: [
-      { id: 't1', title: 'Complete Quadratic Equations Tute 05 (Q1–Q10)', due: 'Due Tomorrow', done: false },
-      { id: 't2', title: 'Upload March Monthly Class Fee Slip (Rs. 3,500)', due: 'Due Mar 30', done: false },
-      { id: 't3', title: 'Watch Lesson 04: Trigonometry Full Theory', due: 'Completed', done: true },
+      { id: 't1', title: 'Complete weekly Maths Tute exercises before class', due: 'Weekly Homework', done: false },
+      { id: 't2', title: 'Submit Monthly Class Fee Slip or WhatsApp 070 381 9697', due: 'Monthly Fee', done: false },
     ],
-    receipts: [
-      { month: 'January 2026', amount: 'Rs. 3,500', status: 'Paid', method: 'Bank Transfer' },
-      { month: 'February 2026', amount: 'Rs. 3,500', status: 'Verified', method: 'LankaQR' },
-    ],
-    marks: [
-      { label: 'Jan', title: 'January Monthly Test (Algebra)', score: 78 },
-      { label: 'Feb', title: 'February Evaluation Paper 01', score: 82 },
-      { label: 'Mar', title: 'March Evaluation Paper 02', score: 91 },
-    ],
+    receipts: [],
+    marks: [],
+    attendanceLog: [],
     quizAnswers: {},
     quizSubmitted: false,
   };
@@ -411,8 +327,8 @@
   }
 
   let state = loadState();
-  let selectedScheduleGrade = '11';
-  let selectedSlotId = 'wed-g11';
+  let selectedScheduleGrade = 'all';
+  let selectedSlotId = 'sun-g11';
   let selectedTuteCat = 'all';
 
   function saveState() {
@@ -596,6 +512,10 @@
   }
 
   function enterLms(pageId = 'dashboard', gradePreset = null) {
+    if (!state.profileCreated) {
+      openAuthModal('register', pageId, gradePreset);
+      return;
+    }
     document.getElementById('landing-view').classList.add('view-hidden');
     document.getElementById('lms-view').classList.remove('view-hidden');
     if (gradePreset) {
@@ -610,6 +530,10 @@
 
   function navigateTo(pageId) {
     if (!PAGE_TITLES[pageId]) pageId = 'dashboard';
+    if (!state.profileCreated) {
+      openAuthModal('register', pageId, null);
+      return;
+    }
     document.getElementById('landing-view').classList.add('view-hidden');
     document.getElementById('lms-view').classList.remove('view-hidden');
     document.querySelectorAll('.page-section').forEach((sec) => {
@@ -626,15 +550,45 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const GRADE_SCHEDULE_MAP = {
+    'Grade 6': { time: 'Saturday 9:30 AM', sub: '6 ශ්‍රේණිය (9:30 - 11:30 AM) • නැණස — කොටියාකුඹුර' },
+    'Grade 7': { time: 'Saturday 11:30 AM', sub: '7 ශ්‍රේණිය (11:30 AM - 1:30 PM) • නැණස — කොටියාකුඹුර' },
+    'Grade 8': { time: 'Saturday 7:30 AM', sub: '8 ශ්‍රේණිය (7:30 - 9:30 AM) • නැණස — කොටියාකුඹුර' },
+    'Grade 9': { time: 'Saturday 1:30 PM', sub: '9 ශ්‍රේණිය (1:30 - 5:30 PM) • නැණස — කොටියාකුඹුර' },
+    'Grade 10': { time: 'Sunday 1:00 PM', sub: '10 ශ්‍රේණිය (1:00 - 5:30 PM) • නැණස — කොටියාකුඹුර' },
+    'Grade 11 - O/L': { time: 'Sunday 7:30 AM', sub: '11 ශ්‍රේණිය (7:30 AM - 12:30 PM) • නැණස — කොටියාකුඹුර' },
+  };
+
   function syncStudentIdentity() {
     const s = state.student;
-    document.getElementById('welcome-heading').textContent = `Welcome back, ${s.name} (${s.grade})`;
-    document.getElementById('topbar-student-name').textContent = s.name;
+    const displayName = s.name || 'New Student';
+    const displayId = s.id || 'Not Registered';
+    document.getElementById('welcome-heading').textContent = `Welcome, ${displayName} (${s.grade})`;
+    document.getElementById('topbar-student-name').textContent = displayName;
     document.getElementById('sidebar-student-grade').textContent = s.grade;
-    document.getElementById('id-card-name').textContent = s.name;
+    document.getElementById('id-card-name').textContent = displayName;
     document.getElementById('id-card-grade').textContent = s.grade.replace(' - O/L', '');
-    document.getElementById('profile-display-name').textContent = s.name;
-    document.getElementById('profile-display-grade').textContent = `${s.grade} • ${s.id}`;
+    document.getElementById('profile-display-name').textContent = displayName;
+    document.getElementById('profile-display-grade').textContent = `${s.grade} • ${displayId}`;
+    const centerEl = document.getElementById('profile-display-center');
+    if (centerEl) centerEl.textContent = s.center || 'නැණස — කොටියාකුඹුර';
+
+    // Update Student ID card ID line
+    const idList = document.querySelector('.id-details-list');
+    if (idList) {
+      idList.innerHTML = `
+        <div>• <strong>STUDENT ID:</strong> ${displayId}</div>
+        <div>• <strong>Name:</strong> <span id="id-card-name">${displayName}</span></div>
+        <div>• <strong>Grade:</strong> <span id="id-card-grade">${s.grade.replace(' - O/L', '')}</span> • <span class="status-active-text">Active</span></div>
+      `;
+    }
+
+    // Update Next Physical Class to match student's exact Grade schedule at Nanasa Kotiyakumbura
+    const sched = GRADE_SCHEDULE_MAP[s.grade] || GRADE_SCHEDULE_MAP['Grade 11 - O/L'];
+    const nextTimeEl = document.getElementById('dash-next-class-time');
+    const nextSubEl = document.getElementById('dash-next-class-sub');
+    if (nextTimeEl) nextTimeEl.textContent = sched.time;
+    if (nextSubEl) nextSubEl.textContent = sched.sub;
 
     document.getElementById('pf-name').value = s.name;
     document.getElementById('pf-grade').value = s.grade;
@@ -645,8 +599,7 @@
   }
 
   function computeAverageScore() {
-    if (!state.marks.length) return 88;
-    if (state.marks.length === 3 && !state.quizSubmitted) return 88;
+    if (!state.marks.length) return null;
     const sum = state.marks.reduce((acc, m) => acc + m.score, 0);
     return Math.round(sum / state.marks.length);
   }
@@ -654,9 +607,13 @@
   function syncDashboardStats() {
     const pendingCount = state.tasks.filter((t) => !t.done).length;
     const avg = computeAverageScore();
+    const myLogs = ATTENDANCE_LOG.filter((a) => !state.student.id || !a.studentId || a.studentId === state.student.id);
+    const attendText = myLogs.length ? `${myLogs.length} Days` : '0 Days';
+
     document.getElementById('stat-tasks-val').textContent = String(pendingCount);
-    document.getElementById('stat-quiz-val').textContent = `${avg}%`;
-    document.getElementById('quiz-avg-pill').textContent = `Current Average: ${avg}%`;
+    document.getElementById('stat-attendance-val').textContent = attendText;
+    document.getElementById('stat-quiz-val').textContent = avg === null ? '—' : `${avg}%`;
+    document.getElementById('quiz-avg-pill').textContent = avg === null ? 'No Quizzes Completed Yet' : `Current Average: ${avg}%`;
   }
 
   /* ---------- 1. Dashboard Modals (Zoom & Pending Tasks) ---------- */
@@ -1004,6 +961,16 @@
   /* ---------- 4. Tutes & Papers Library ---------- */
   function triggerTuteDownload(tuteId) {
     const t = TUTES.find((item) => item.id === tuteId) || TUTES[0];
+    if (t.pdfDataUrl) {
+      const a = document.createElement('a');
+      a.href = t.pdfDataUrl;
+      a.download = t.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloaded ${t.name}`, 'success');
+      return;
+    }
     downloadRealPdf(t.name, t.name.replace('.pdf', ''), [
       `Grade: ${t.grade} | Length: ${t.pages}`,
       `Summary: ${t.summary}`,
@@ -1051,53 +1018,72 @@
     // QR codes
     const qrBig = document.getElementById('student-qr-container');
     const qrMini = document.getElementById('mini-qr-container');
-    qrBig.innerHTML = createQrSvg(`NAMAL-SIR:${state.student.id}`, 130);
-    qrMini.innerHTML = createQrSvg(`ATTEND:${state.student.id}`, 54);
+    const sid = state.student.id || 'NEW-STUDENT';
+    qrBig.innerHTML = createQrSvg(`NAMAL-SIR:${sid}`, 130);
+    qrMini.innerHTML = createQrSvg(`ATTEND:${sid}`, 54);
 
-    // Receipts table
+    // Receipts table (Real Data Only)
     const tbody = document.getElementById('receipt-table-body');
-    tbody.innerHTML = state.receipts
-      .map((r) => {
-        let badgeClass = 'badge-blue';
-        let label = r.status;
-        if (r.status === 'Verified') {
-          badgeClass = 'badge-success';
-          label = 'Verified ✓';
-        } else if (r.status === 'Pending Verification') {
-          badgeClass = 'badge-amber';
-        }
-        return `
-        <tr>
-          <td>
-            <div style="color:var(--navy-900);font-weight:700;">${r.month}</div>
-            <div style="font-size:0.72rem;color:var(--text-muted);">${r.amount} • ${r.method}</div>
-          </td>
-          <td><span class="badge ${badgeClass}">${label}</span></td>
-        </tr>`;
-      })
-      .join('');
+    if (!state.receipts.length) {
+      tbody.innerHTML = `<tr><td colspan="2" style="text-align:center;color:var(--text-muted);padding:16px 8px;">No payment slips uploaded yet. Upload your slip above or send via WhatsApp 070 381 9697.</td></tr>`;
+    } else {
+      tbody.innerHTML = state.receipts
+        .map((r) => {
+          let badgeClass = 'badge-blue';
+          let label = r.status;
+          if (r.status === 'Verified') {
+            badgeClass = 'badge-success';
+            label = 'Verified ✓';
+          } else if (r.status === 'Pending Verification' || r.status === 'Rejected') {
+            badgeClass = 'badge-amber';
+          }
+          return `
+          <tr>
+            <td>
+              <div style="color:var(--navy-900);font-weight:700;">${r.month}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${r.amount} • ${r.method}</div>
+            </td>
+            <td><span class="badge ${badgeClass}">${label}</span></td>
+          </tr>`;
+        })
+        .join('');
+    }
 
-    // Bar Chart (show latest 4 entries max)
+    // Bar Chart (Real Marks Only)
     const chartData = state.marks.slice(-4);
     const chartEl = document.getElementById('progress-bar-chart');
     const labelsEl = document.getElementById('progress-bar-labels');
 
-    // Keep y-axis, clear previous bars
-    chartEl.querySelectorAll('.bar-col').forEach((el) => el.remove());
+    chartEl.querySelectorAll('.bar-col, .empty-chart-msg').forEach((el) => el.remove());
 
-    const maxScore = Math.max(...chartData.map((d) => d.score));
-    chartData.forEach((d) => {
-      const col = document.createElement('div');
-      col.className = 'bar-col';
-      const isTop = d.score === maxScore && d.score >= 85;
-      col.innerHTML = `
-        <span class="bar-pct">${d.score}%</span>
-        <div class="bar-fill ${isTop ? 'top-score' : ''}" style="height:${Math.max(12, d.score)}%;" title="${d.title}: ${d.score}%"></div>
-      `;
-      chartEl.appendChild(col);
-    });
+    if (!chartData.length) {
+      const msg = document.createElement('div');
+      msg.className = 'empty-chart-msg';
+      msg.style.cssText = 'margin:auto;text-align:center;font-size:0.8rem;color:var(--text-muted);padding:18px 12px;';
+      msg.textContent = 'No exam or quiz marks yet. Complete a quiz or wait for Sir to publish scores.';
+      chartEl.appendChild(msg);
+      labelsEl.innerHTML = '';
+    } else {
+      const maxScore = Math.max(...chartData.map((d) => d.score));
+      chartData.forEach((d) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        const isTop = d.score === maxScore && d.score >= 85;
+        col.innerHTML = `
+          <span class="bar-pct">${d.score}%</span>
+          <div class="bar-fill ${isTop ? 'top-score' : ''}" style="height:${Math.max(12, d.score)}%;" title="${d.title}: ${d.score}%"></div>
+        `;
+        chartEl.appendChild(col);
+      });
+      labelsEl.innerHTML = chartData.map((d) => `<span>${d.label}</span>`).join('');
+    }
 
-    labelsEl.innerHTML = chartData.map((d) => `<span>${d.label}</span>`).join('');
+    // Real QR attendance mini summary
+    const attInfo = document.querySelector('.attendance-mini-info p');
+    if (attInfo) {
+      const myLogs = ATTENDANCE_LOG.filter((a) => !state.student.id || !a.studentId || a.studentId === state.student.id);
+      attInfo.innerHTML = `Checked-in Days: <strong>${myLogs.length}</strong><br/>Status: <strong style="color:var(--emerald-600);">${myLogs.length ? 'Verified via QR' : 'Awaiting 1st Check-in'}</strong>`;
+    }
   }
 
   function handleSlipUpload(file) {
@@ -1267,94 +1253,114 @@
       .join('');
   }
 
-  function openAuthModal(mode = 'login') {
-    if (mode === 'login') {
+  function generateStudentId() {
+    const rand = Math.floor(1000 + Math.random() * 9000);
+    return `NS-2027-${rand}`;
+  }
+
+  function openAuthModal(mode = 'register', targetPage = 'dashboard', gradePreset = null) {
+    if (mode === 'login' && state.profileCreated) {
       openModal(
         'Student LMS Portal Login',
         `
         <form id="lms-login-form" style="display:grid;gap:14px;">
-          <p style="font-size:0.84rem;color:var(--text-secondary);">Sign in with your Namal Sir Maths Student ID to access live Zoom classes, recorded lessons, PDF tutes, and exam progress.</p>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">Sign in with your Namal Sir Maths Student ID or create a new student profile.</p>
           <div class="form-field">
             <label for="login-sid">Student ID</label>
-            <input type="text" id="login-sid" class="text-input" value="${state.student.id}" required />
+            <input type="text" id="login-sid" class="text-input" value="${state.student.id}" placeholder="e.g. NS-2027-4812" required />
           </div>
           <div class="form-field">
             <label for="login-name">Student Name</label>
-            <input type="text" id="login-name" class="text-input" value="${state.student.name}" required />
+            <input type="text" id="login-name" class="text-input" value="${state.student.name}" placeholder="Enter your full name" required />
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
-            <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;font-weight:700;color:#15803d;">Forgot ID? WhatsApp +94 70 381 9697</a>
+            <button type="button" id="switch-to-create-profile" class="btn btn-outline btn-sm">+ New Student Profile</button>
             <button type="submit" class="btn btn-primary">Enter Student LMS →</button>
           </div>
         </form>
         `
       );
+      document.getElementById('switch-to-create-profile').addEventListener('click', () => openAuthModal('register', targetPage, gradePreset));
       document.getElementById('lms-login-form').addEventListener('submit', (e) => {
         e.preventDefault();
         state.student.id = document.getElementById('login-sid').value.trim() || state.student.id;
         state.student.name = document.getElementById('login-name').value.trim() || state.student.name;
+        state.profileCreated = true;
         saveState();
-        syncStudentIdentity();
-        renderPaymentsAndChart();
+        refreshAllStudentViews();
         closeModal();
-        enterLms('dashboard');
+        enterLms(targetPage, gradePreset);
         showToast(`Welcome back, ${state.student.name}!`, 'success');
       });
     } else {
       openModal(
-        'Enroll in Namal Sir Maths Classes (Grade 6 - 11)',
+        'Create Your Student Profile (ඔබගේ ශිෂ්‍ය ගිණුම සාදන්න)',
         `
         <form id="lms-register-form" style="display:grid;gap:12px;">
-          <p style="font-size:0.84rem;color:var(--text-secondary);">Register for Online Zoom or Physical Classes (Gampaha, Colombo, Kurunegala) and unlock immediate access to the Student LMS Portal.</p>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">නාමල් සර් — ගණිතය (නැණස කොටියාකුඹුර / Online Zoom) LMS Portal එකට ඇතුළු වීමට පළමුව ඔබගේ ශිෂ්‍ය තොරතුරු ඇතුළත් කරන්න. ඔබටම වෙන්වූ Student ID හා QR Code එක ස්වයංක්‍රීයව සෑදේ.</p>
           <div class="form-grid">
             <div class="form-field">
-              <label for="reg-name">Student Full Name</label>
-              <input type="text" id="reg-name" class="text-input" placeholder="e.g. Sandun Perera" required />
+              <label for="reg-name">Student Full Name (සම්පූර්ණ නම) *</label>
+              <input type="text" id="reg-name" class="text-input" placeholder="e.g. Kavindu Bandara" required />
             </div>
             <div class="form-field">
-              <label for="reg-grade">Select Grade</label>
+              <label for="reg-grade">Select Grade (ශ්‍රේණිය) *</label>
               <select id="reg-grade" class="select-input">
-                <option value="Grade 6">Grade 6</option>
-                <option value="Grade 7">Grade 7</option>
-                <option value="Grade 8">Grade 8</option>
-                <option value="Grade 9">Grade 9</option>
-                <option value="Grade 10">Grade 10</option>
-                <option value="Grade 11 - O/L" selected>Grade 11 - O/L</option>
+                <option value="Grade 6">Grade 6 (6 ශ්‍රේණිය — සෙන. පෙ.ව. 9.30)</option>
+                <option value="Grade 7">Grade 7 (7 ශ්‍රේණිය — සෙන. පෙ.ව. 11.30)</option>
+                <option value="Grade 8">Grade 8 (8 ශ්‍රේණිය — සෙන. පෙ.ව. 7.30)</option>
+                <option value="Grade 9">Grade 9 (9 ශ්‍රේණිය — සෙන. ප.ව. 1.30)</option>
+                <option value="Grade 10">Grade 10 (10 ශ්‍රේණිය — ඉරිදා ප.ව. 1.00)</option>
+                <option value="Grade 11 - O/L" selected>Grade 11 O/L (11 ශ්‍රේණිය — ඉරිදා පෙ.ව. 7.30)</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="reg-center">Preferred Class Mode</label>
+              <label for="reg-school">School (පාසල)</label>
+              <input type="text" id="reg-school" class="text-input" placeholder="e.g. Kegalu Vidyalaya" />
+            </div>
+            <div class="form-field">
+              <label for="reg-center">Class Center / Mode *</label>
               <select id="reg-center" class="select-input">
-                <option value="Gampaha Center">Gampaha Center (Physical + LMS)</option>
-                <option value="Colombo Center">Colombo Center (Physical + LMS)</option>
-                <option value="Kurunegala Center">Kurunegala Center (Physical + LMS)</option>
-                <option value="Online Only (Zoom)">Online Zoom Live + Recordings</option>
+                <option value="නැණස — කොටියාකුඹුර (Physical)" selected>නැණස — කොටියාකුඹුර (Physical A/C)</option>
+                <option value="නැණස — කොටියාකුඹුර + Online Zoom">නැණස — කොටියාකුඹුර + Online Zoom</option>
+                <option value="Online Only (Zoom)">Online Only (Zoom)</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="reg-phone">WhatsApp Number</label>
-              <input type="tel" id="reg-phone" class="text-input" placeholder="+94 7X XXX XXXX" required />
+              <label for="reg-phone">Student WhatsApp Number *</label>
+              <input type="tel" id="reg-phone" class="text-input" placeholder="07X XXX XXXX" required />
+            </div>
+            <div class="form-field">
+              <label for="reg-guardian">Parent / Guardian Phone</label>
+              <input type="tel" id="reg-guardian" class="text-input" placeholder="07X XXX XXXX" />
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
-            <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp: +94 70 381 9697</a>
-            <button type="submit" class="btn btn-primary">Complete Enrollment &amp; Open LMS</button>
+            <a href="https://wa.me/94703819697" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Help: 070 381 9697</a>
+            <button type="submit" class="btn btn-primary">Create My Profile &amp; Enter LMS →</button>
           </div>
         </form>
         `
       );
       document.getElementById('lms-register-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        state.student.name = document.getElementById('reg-name').value.trim() || state.student.name;
-        state.student.grade = document.getElementById('reg-grade').value;
-        state.student.center = document.getElementById('reg-center').value;
-        state.student.phone = document.getElementById('reg-phone').value.trim() || state.student.phone;
+        const newId = generateStudentId();
+        state.student = {
+          id: newId,
+          name: document.getElementById('reg-name').value.trim(),
+          grade: document.getElementById('reg-grade').value,
+          school: document.getElementById('reg-school').value.trim() || '—',
+          center: document.getElementById('reg-center').value,
+          phone: document.getElementById('reg-phone').value.trim(),
+          guardian: document.getElementById('reg-guardian').value.trim() || '—',
+        };
+        state.profileCreated = true;
         saveState();
-        syncStudentIdentity();
-        renderPaymentsAndChart();
+        window.dispatchEvent(new CustomEvent('namal-student-registered', { detail: { ...state.student } }));
+        refreshAllStudentViews();
         closeModal();
-        enterLms('dashboard');
-        showToast('Enrollment complete! Welcome to Namal Sir Maths LMS.', 'success');
+        enterLms(targetPage, gradePreset);
+        showToast(`Profile Created! Your Student ID: ${newId}`, 'success');
       });
     }
   }
@@ -1366,10 +1372,11 @@
       btn.addEventListener('click', () => enterLms(btn.dataset.enterLms, btn.dataset.gradePreset || null));
     });
 
-    document.getElementById('landing-login-btn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('landing-login-btn').addEventListener('click', () => openAuthModal(state.profileCreated ? 'login' : 'register'));
     document.getElementById('landing-register-btn').addEventListener('click', () => openAuthModal('register'));
     document.getElementById('hero-enroll-btn').addEventListener('click', () => openAuthModal('register'));
     document.getElementById('back-to-website-btn').addEventListener('click', showLandingView);
+    document.getElementById('switch-student-profile-btn')?.addEventListener('click', () => openAuthModal('register', 'profile'));
 
     // Sidebar navigation
     document.querySelectorAll('.nav-item').forEach((btn) => {
@@ -1469,7 +1476,27 @@
     document.getElementById('schedule-join-selected-btn').addEventListener('click', () => {
       const slot = TIMETABLE.find((s) => s.id === selectedSlotId);
       const center = CENTERS.find((c) => c.id === (slot?.centerId || 'zoom-main')) || CENTERS[3];
-      openZoomModal(slot ? `${slot.title} (${slot.day} ${slot.time})` : 'Live Zoom Class', center.zoomUrl, center.passcode);
+      const zoomUrl = slot?.zoomUrl || center.zoomUrl;
+      const passcode = slot?.passcode || center.passcode;
+      openZoomModal(slot ? `${slot.title} (${slot.day} ${slot.time})` : 'Live Zoom Class', zoomUrl, passcode);
+    });
+
+    document.getElementById('student-download-timetable-pdf')?.addEventListener('click', () => {
+      if (state.timetablePdf?.dataUrl) {
+        const a = document.createElement('a');
+        a.href = state.timetablePdf.dataUrl;
+        a.download = state.timetablePdf.name || 'Namal-Sir-Maths-Timetable.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(`Downloaded ${state.timetablePdf.name}`, 'success');
+        return;
+      }
+      downloadRealPdf(
+        'Namal-Sir-Maths-Class-Timetable.pdf',
+        'WEEKLY CLASS TIMETABLE (GRADE 6 - 11)',
+        TIMETABLE.map((s) => `${s.day} | ${s.time} | ${s.title} (${s.location})`)
+      );
     });
 
     // Lessons filters
@@ -1654,6 +1681,10 @@
       TIMETABLE.length = 0;
       state.customTimetable.forEach((item) => TIMETABLE.push(item));
     }
+    if (Array.isArray(state.customCenters) && state.customCenters.length) {
+      CENTERS.length = 0;
+      state.customCenters.forEach((item) => CENTERS.push(item));
+    }
     if (Array.isArray(state.customLessons) && state.customLessons.length) {
       LESSONS.length = 0;
       state.customLessons.forEach((item) => LESSONS.push(item));
@@ -1662,6 +1693,19 @@
       TUTES.length = 0;
       state.customTutes.forEach((item) => TUTES.push(item));
     }
+    if (Array.isArray(state.customQuizQuestions) && state.customQuizQuestions.length) {
+      QUIZ_QUESTIONS.length = 0;
+      state.customQuizQuestions.forEach((item) => QUIZ_QUESTIONS.push(item));
+    }
+    if (Array.isArray(state.attendanceLog) && state.attendanceLog.length) {
+      ATTENDANCE_LOG.length = 0;
+      state.attendanceLog.forEach((item) => ATTENDANCE_LOG.push(item));
+    }
+
+    // Set initial active schedule tab to "All Grades" so all 6 real 2027 Kotiyakumbura classes show
+    document.querySelectorAll('#schedule-grade-tabs .tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.grade === selectedScheduleGrade);
+    });
 
     refreshAllStudentViews();
     initEventListeners();
@@ -1670,8 +1714,10 @@
       getState: () => state,
       saveState,
       TIMETABLE,
+      CENTERS,
       LESSONS,
       TUTES,
+      QUIZ_QUESTIONS,
       ATTENDANCE_LOG,
       refreshAll: refreshAllStudentViews,
       showToast,
@@ -1683,7 +1729,7 @@
 
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash && PAGE_TITLES[initialHash]) {
-      navigateTo(initialHash);
+      enterLms(initialHash);
     }
   }
 
